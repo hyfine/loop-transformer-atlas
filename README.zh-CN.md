@@ -10,6 +10,8 @@
 
 **推荐在 PC 端阅读全文：** [打开《Loop Transformer 技术全景》中文图解综述](survey/Loop_Transformer_Survey_zh_illustrated.md)。所有章节、插图和表格都在同一页，适合连续阅读。
 
+[专业术语、缩略词与算法索引](docs/glossary.zh.md)：按主题查英文全称、中文释义和原始论文。
+
 **微信公众号版：** [点击阅览图文全文（网页版）](https://hyfine.github.io/loop-transformer-atlas/wechat/公众号正文.html) · [在手机微信中阅读公众号原文](https://mp.weixin.qq.com/s/Poxa25iG-8ZYJcdpjBVsDg) · [完整素材与排版工具](wechat/README.md)
 
 [![六种循环方法：共享变换、逐块与逐层重访、按 token 分配深度、门控改造检查点、跨轮 KV 记忆，以及世界状态细化。](assets/methods.svg)](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#map)
