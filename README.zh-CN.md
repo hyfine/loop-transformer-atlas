@@ -12,6 +12,8 @@
 
 [专业术语、缩略词与算法索引](docs/glossary.zh.md)：按主题查英文全称、中文释义和原始论文。
 
+**专题深读：** [Looped DeepSeek-V4.1 技术详解](docs/looped-deepseek-v4.1.md)——系统拆解冻结 552B 底座解码器中段改造（`v4.1` 开放通道适配器 + `LoopCD-Hidden` + `vLLM` CUDA Graph）与编码器原生 `Looped CED`（`arXiv:2611.13378`）两条路线，含架构图、流程图、实测审计与全景横向对比。
+
 **微信公众号版：** [点击阅览图文全文（网页版）](https://hyfine.github.io/loop-transformer-atlas/wechat/公众号正文.html) · [在手机微信中阅读公众号原文](https://mp.weixin.qq.com/s/Poxa25iG-8ZYJcdpjBVsDg) · [完整素材与排版工具](wechat/README.md)
 
 [![六种循环方法：共享变换、逐块与逐层重访、按 token 分配深度、门控改造检查点、跨轮 KV 记忆，以及世界状态细化。](assets/methods.svg)](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#map)

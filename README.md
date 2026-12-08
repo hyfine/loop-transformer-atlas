@@ -12,6 +12,8 @@
 
 [Terminology, acronyms and algorithm names](docs/glossary.zh.md) — English full names, Chinese explanations and links to the papers, grouped by topic.
 
+**Case study deep dive (中文):** [Looped DeepSeek-V4.1 Technical Guide](docs/looped-deepseek-v4.1.md) — compares the frozen 552B decoder middle-block adapter (`v4.1` + `LoopCD-Hidden` + `vLLM` CUDA Graphs) and encoder-side `Looped CED` (`arXiv:2611.13378`), with architecture/flow diagrams and cross-model comparisons.
+
 **WeChat edition (中文):** [Read the full illustrated article in your browser](https://hyfine.github.io/loop-transformer-atlas/wechat/公众号正文.html) · [Open the original article in WeChat](https://mp.weixin.qq.com/s/Poxa25iG-8ZYJcdpjBVsDg) · [Publication files and artwork](wechat/README.md)
 
 [![Six loop designs: tied transitions, block vs layer repetition, token routing, gated checkpoint conversion, cross-loop KV memory and latent world-state refinement.](assets/methods.svg)](https://hyfine.github.io/loop-transformer-atlas/#map)
