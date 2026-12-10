@@ -10,6 +10,7 @@ import {directions,dossiers} from '../data/frontier.mjs';
 import notes from '../data/survey-model-notes.mjs';
 import {readRoute,views} from '../assets/navigation.mjs';
 import {layers,story} from '../data/story.mjs';
+import {deepDives} from '../data/deep-dives.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=name=>readFileSync(join(root,name),'utf8');
@@ -96,8 +97,21 @@ assert.deepEqual(casePlates,Array.from(section73.matchAll(/!\[[^\]]*\]\(images\/
 const assets=plates.flatMap(f=>f.svg?[f.file,f.svg]:[f.file]).sort();
 assert.deepEqual(assets,manifest.map(r=>r.path).filter(p=>p.startsWith('images/')).sort());
 for(const c of chapters)assert.doesNotMatch(c.html,/<(?:script|iframe|object)\b|(?:src|href)="javascript:/i);
+unique(deepDives.map(d=>d.id));
+assert.deepEqual(readRoute('#deep-dives'),{tab:'deepdives',dive:''});
+for(const d of deepDives){
+  assert.match(d.date,/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/);
+  assert.equal(new URL(d.paperUrl).protocol,'https:');
+  [d.scale,d.title,d.summary,d.limit,d.heroFigure.alt,d.heroFigure.credit,...d.metrics].forEach(bilingual);
+  assert(existsSync(join(root,d.heroFigure.path)),`Missing deep-dive hero figure: ${d.heroFigure.path}`);
+  assert(d.docs.en||d.docs.zh,`Deep dive ${d.id} needs at least one doc`);
+  for(const p of Object.values(d.docs))assert(existsSync(join(root,p)),`Missing deep-dive doc: ${p}`);
+  assert.deepEqual(readRoute(`#deep-dives/${d.id}`),{tab:'deepdives',dive:d.id});
+}
+const walkMd=dir=>readdirSync(join(root,dir),{withFileTypes:true}).flatMap(e=>
+  e.isDirectory()?walkMd(`${dir}/${e.name}`):e.name.endsWith('.md')?[`${dir}/${e.name}`]:[]);
 const docs=['README.md','README.zh-CN.md','CONTRIBUTING.md','EVIDENCE.md',
-  ...readdirSync(join(root,'docs')).filter(p=>p.endsWith('.md')).map(p=>'docs/'+p)];
+  ...walkMd('docs'),...walkMd('deep-dives')];
 for(const name of docs){
   const md=read(name);
   for(const m of md.matchAll(/(?:\]\(|(?:src|href)=")([^)"\s]+)[)"]/g)){
@@ -121,4 +135,4 @@ for(const w of index)assert(visits.some(line=>line.startsWith(w.url+',')),`Missi
 assert(read('README.md').includes(`${works.length} curated`));
 assert(read('README.zh-CN.md').includes(`${works.length} 条`));
 assert(read('EVIDENCE.md').includes(`**${visits.length}**`));
-console.log(`OK: ${works.length} curated cases, ${routes.length} bilingual flows, ${index.length} indexed works, ${visits.length} visit dispositions; books and local links consistent.`);
+console.log(`OK: ${works.length} curated cases, ${deepDives.length} deep dives, ${routes.length} bilingual flows, ${index.length} indexed works, ${visits.length} visit dispositions; books and local links consistent.`);

@@ -3,6 +3,7 @@ import {routes} from '../data/routes.mjs';
 import {directions,dossiers} from '../data/frontier.mjs';
 import {chapters,views,readRoute} from './navigation.mjs';
 import {story,layers} from '../data/story.mjs';
+import {deepDives} from '../data/deep-dives.mjs';
 import modelNotes from '../data/survey-model-notes.mjs';
 
 const repo = 'https://github.com/hyfine/loop-transformer-atlas/blob/main/';
@@ -12,7 +13,7 @@ const byId = Object.fromEntries(works.map(w=>[w.id,w]));
 const caseName = id=>id==='molt'?'MoLT':byId[id].name;
 const main = document.querySelector('main');
 let zh = new URL(location.href).searchParams.get('lang') === 'zh';
-let tab, mapView='tree', selected='huginn', labFamily='B', model='glm', step=0, timer, rounds=2;
+let tab, mapView='tree', selected='huginn', labFamily='B', model='glm', diveId='', step=0, timer, rounds=2;
 let archive, archiveError, loading, shelfPage = 0, query = '', shelfScope = 'survey', treeFit = false;
 let section='digest', plate=0, reader, corpus, surveyLoading=false, surveyError='', shelfFamily='';
 const original='survey/Loop_Transformer_Survey_zh_illustrated.md', workbook='survey/Loop_Transformer_Landscape.xlsx';
@@ -78,9 +79,24 @@ function overview(){
   <div class="tools">${tr('Core visits','核心访问次数')} ${[1,2,4].map(r=>btn('round',`×${r}`,`data-value="${r}" aria-pressed="${r===rounds}"`)).join('')}</div>
   <div class="numbers"><span><b>32</b><small>${tr('distinct layers','独立层数')}</small></span><span><b>${4+24*rounds+4}</b><small>${tr('layer executions','执行层次')}</small></span><span><b>×${rounds}</b><small>${tr('middle block','中间块')}</small></span></div>
   <small>${tr('4 + 24R + 4. R=2 is the released','4 + 24R + 4。R=2 对应实际发布的')} <a href="#tree/B/sense">SenseNova-Loop-9B</a>${tr('; the other settings are arithmetic examples, not measured models.','；其他设置仅演示计算关系，并非实测模型。')}</small></div></div>
-  <section>${heading('02',tr('Read the field as an argument','沿着研究问题读全景'),tr('The survey starts with one repeated update, follows six historical phases, locates 376 papers in thirteen families, and only then turns to models, trends and engineering choices. Choose your reading time.','先理解一次重访，再看六个阶段如何产生新问题，用四层十三族定位 376 篇论文；最后才讨论模型、趋势和工程选型。可按阅读时间选入口。'))}<a class="survey-cover" href="#survey/digest"><img src="survey/images/illustrated/g0_cover.png" alt="${tr('Illustrated survey: 376 papers, 13 families and 17 model or industry records','图解版封面：376 篇论文、13 个技术族、17 项模型或工业实践')}"></a>${storyPaths()}
+  <section>${heading('02',tr('Latest paper deep dives','最新论文精读'),tr('Long-form, evidence-grounded guides on newly released frontier Looped Transformer models — with original figures, verified tables, and explicit boundaries.','针对最新前沿循环 Transformer 论文的长篇深度解析——直接引用原论文图表并注明出处、完整核验数值与实验边界。'))}<div class="tools"><a class="primary" href="#deep-dives">${tr('Browse all deep dives →','浏览全部论文精读 →')}</a><a href="${repo}deep-dives/README${zh?'.zh-CN':''}.md">${tr('GitHub catalog','GitHub 目录')} ↗</a></div><div class="grid">${deepDives.map(d=>`<article class="card" style="--accent:${d.accent}"><span class="meta">${d.date} · ${esc(d.org)} · ${d.families.join('/')}</span><h3><a href="#deep-dives/${d.id}">${esc(t(d.title))} →</a></h3><p>${esc(t(d.summary))}</p><div class="links">${d.docs.en?`<a href="${repo}${d.docs.en}">${tr('English guide','英文精读')} ↗</a>`:''}${d.docs.zh?`<a href="${repo}${d.docs.zh}">${tr('Chinese guide','中文精读')} ↗</a>`:''}<a href="${esc(d.paperUrl)}">${esc(d.paperId)} ↗</a></div></article>`).join('')}</div></section>
+  <section>${heading('03',tr('Read the field as an argument','沿着研究问题读全景'),tr('The survey starts with one repeated update, follows six historical phases, locates 376 papers in thirteen families, and only then turns to models, trends and engineering choices. Choose your reading time.','先理解一次重访，再看六个阶段如何产生新问题，用四层十三族定位 376 篇论文；最后才讨论模型、趋势和工程选型。可按阅读时间选入口。'))}<a class="survey-cover" href="#survey/digest"><img src="survey/images/illustrated/g0_cover.png" alt="${tr('Illustrated survey: 376 papers, 13 families and 17 model or industry records','图解版封面：376 篇论文、13 个技术族、17 项模型或工业实践')}"></a>${storyPaths()}
   <div class="story-strip">${sectionOrder.map(s=>storyLink(s.id,`${s.number} · ${t(s.title)}`)).join('')}</div></section>
-  <section>${heading('03',tr('Frontier notebook','前沿手记'),tr('November 2026 · New mechanisms and releases, not a leaderboard.','2026 年 11 月 · 按新机制与新发布选录，不按跑分排名。'))}<div class="tools"><a href="#directions">${tr('Compare research directions →','对照最新技术方向 →')}</a><a href="#models/glm">${tr('Inside GLM-5.4 →','深读 GLM-5.4 →')}</a></div><div class="grid">${tags.map(id=>{const w=byId[id];return `<a class="card" style="--accent:${families[w.family].color}" href="${dossiers.some(d=>d.id===id)?'#models/'+id:mapHref('tree',id)}"><span class="meta">${w.date} · ${esc(w.venue)}</span><h3>${w.name} →</h3><p>${t(w.finding)}</p></a>`}).join('')}</div></section>`;
+  <section>${heading('04',tr('Frontier notebook','前沿手记'),tr('November 2026 · New mechanisms and releases, not a leaderboard.','2026 年 11 月 · 按新机制与新发布选录，不按跑分排名。'))}<div class="tools"><a href="#directions">${tr('Compare research directions →','对照最新技术方向 →')}</a><a href="#models/glm">${tr('Inside GLM-5.4 →','深读 GLM-5.4 →')}</a></div><div class="grid">${tags.map(id=>{const w=byId[id];return `<a class="card" style="--accent:${families[w.family].color}" href="${dossiers.some(d=>d.id===id)?'#models/'+id:mapHref('tree',id)}"><span class="meta">${w.date} · ${esc(w.venue)}</span><h3>${w.name} →</h3><p>${t(w.finding)}</p></a>`}).join('')}</div></section>`;
+}
+
+function deepDivesView(){
+  const list = diveId ? deepDives.filter(d=>d.id===diveId) : deepDives;
+  const switcherItems = [['#deep-dives',tr('All papers','全部论文'),!diveId],...deepDives.map(d=>[`#deep-dives/${d.id}`,d.name,d.id===diveId])];
+  return heading('DEEP DIVES',t(chapters.deepdives),tr('Standalone bilingual deep dives on landmark and newly released Looped Transformer papers. Each entry pairs original paper figures with verified numbers, cross-model comparisons, and explicit boundaries.','面向重要及最新循环 Transformer 论文的独立中英深读专栏。每篇均附原论文高清图与出处、完整数据核验、全景横向对比及适用边界。'))+
+    `<div class="tools"><a href="${repo}deep-dives/README${zh?'.zh-CN':''}.md">${tr('Browse deep-dives/ on GitHub','在 GitHub 浏览 deep-dives/ 目录')} ↗</a><a href="${repo}deep-dives/TEMPLATE.md">${tr('Template for future papers','新增论文精读模板')} ↗</a></div>`+
+    switcher(tr('Filter deep dives','筛选精读论文'),switcherItems)+
+    list.map(d=>`<article class="plate dossier" style="margin-bottom:1.4rem;border-top:3px solid ${d.accent}"><div class="meta">${d.date} · ${esc(d.org)} · ${esc(t(d.scale))} · ${d.families.join(' / ')}</div>
+      <h2>${esc(t(d.title))}</h2><p class="lede">${esc(t(d.summary))}</p>
+      <div class="survey-figure"><figure><a href="${esc(d.heroFigure.path)}"><img src="${esc(d.heroFigure.path)}" alt="${esc(t(d.heroFigure.alt))}" decoding="async"></a><figcaption>${esc(t(d.heroFigure.credit))}</figcaption></figure></div>
+      <div class="grid" style="margin:.9rem 0">${d.metrics.map(m=>`<div class="card" style="--accent:${d.accent}"><p><b>${esc(t(m))}</b></p></div>`).join('')}</div>
+      <p class="hint"><b>${tr('Boundaries & unmeasured scope','局限与未测边界')}:</b> ${esc(t(d.limit))}</p>
+      <div class="tools">${d.docs.zh?`<a class="primary" href="${repo}${d.docs.zh}">${tr('Read full Chinese deep dive','阅读中文完整深度讲解')} ↗</a>`:''}${d.docs.en?`<a class="primary" href="${repo}${d.docs.en}">${tr('Read full English deep dive','阅读英文完整深度讲解')} ↗</a>`:''}${d.docs.sources?`<a href="${repo}${d.docs.sources}">${tr('Figure sources & provenance','原图出处清单')} ↗</a>`:''}<a href="${esc(d.paperUrl)}">${esc(d.paperId)} ↗</a></div></article>`).join('');
 }
 
 const plateEnglish={
@@ -346,8 +362,8 @@ function render(){
   document.querySelector('#language').textContent=tr('中文','English');
   const nav=document.querySelector('#nav');
   nav.setAttribute('aria-label',tr('Atlas chapters','图谱章节'));
-  nav.innerHTML=Object.entries(chapters).map(([id,p])=>`<a href="#${id}" ${id===tab?'aria-current="page"':''}>${t(p)}</a>`).join('');
-  main.innerHTML=({overview,survey:illustrated,map:researchMap,directions:researchDirections,models:modelCases,lab,library})[tab]();
+  nav.innerHTML=Object.entries(chapters).map(([id,p])=>`<a href="#${id==='deepdives'?'deep-dives':id}" ${id===tab?'aria-current="page"':''}>${t(p)}</a>`).join('');
+  main.innerHTML=({overview,survey:illustrated,deepdives:deepDivesView,map:researchMap,directions:researchDirections,models:modelCases,lab,library})[tab]();
   if(tab==='map'&&keyOpen)main.querySelector('.route-key').open=true;
   const chart=main.querySelector('.tree-paper .chart');
   if(chart&&treeScroll!==undefined)chart.scrollLeft=treeScroll;
@@ -374,6 +390,7 @@ function navigate(){
     if(location.hash!==`#models/${model}`)history.replaceState(null,'',`#models/${model}`);
   }
   if(tab==='survey'){section=route.section;plate=0;}
+  if(tab==='deepdives'){diveId=route.dive||'';}
   if(tab==='library'){shelfFamily=route.family||'';shelfScope=route.scope||'survey';shelfPage=0;query='';}
   render();
   if(previous&&(previous!==tab||(tab==='survey'&&section!==previousSection)||(tab==='models'&&model!==previousModel))){main.focus({preventScroll:true});window.scrollTo(0,0);}

@@ -12,9 +12,16 @@
 
 [Terminology, acronyms and algorithm names](docs/glossary.zh.md) — English full names, Chinese explanations and links to the papers, grouped by topic.
 
-**Case study deep dive (中文):** [Looped DeepSeek-V4.1 Technical Guide](docs/looped-deepseek-v4.1.md) — compares the frozen 552B decoder middle-block adapter (`v4.1` + `LoopCD-Hidden` + `vLLM` CUDA Graphs) and encoder-side `Looped CED` (`arXiv:2611.13378`), with architecture/flow diagrams and cross-model comparisons.
-
 **WeChat edition (中文):** [Read the full illustrated article in your browser](https://hyfine.github.io/loop-transformer-atlas/wechat/公众号正文.html) · [Open the original article in WeChat](https://mp.weixin.qq.com/s/Poxa25iG-8ZYJcdpjBVsDg) · [Publication files and artwork](wechat/README.md)
+
+## Paper deep dives · ongoing series
+
+Long-form, evidence-grounded guides on newly released and landmark Looped Transformer models — with original paper figures, verified tables, and explicit boundaries. [**Browse in the web portal →**](https://hyfine.github.io/loop-transformer-atlas/#deep-dives) · [Full catalog](deep-dives/README.md) · [Add a new paper](deep-dives/TEMPLATE.md)
+
+| Date | Model / Paper | Scale & Architecture | Guides | Key Finding |
+|---|---|---|---|---|
+| **2026-12-08** | **[MiMiMo](deep-dives/2026-12-mimimo/README.md)** · [arXiv:2612.13385v1](https://arxiv.org/abs/2612.13385v1) | Xiaomi LLM-Core & SJTU · **708.9B MoE** (`24B` active, HySparse2) | [English](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.en.md) · [简体中文](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.zh.md) · [10 Paper Figures](deep-dives/2026-12-mimimo/figures/SOURCES.md) | Expert-tied loop over self-decoder `L2–L23` (`+0.74%` params) matches `+38%` depth upcycling on 3 agent benchmarks, self-regularizes under repetition (`-11%` val loss), and cuts generated tokens by `11%–36%`. |
+| **2026-12-04** | **[Looped DeepSeek-V4.1](docs/looped-deepseek-v4.1.md)** · [arXiv:2611.13378](https://arxiv.org/abs/2611.13378) | **552B MoE** (`16B`/`8B` active, asymmetric CED + mHC) | [简体中文](docs/looped-deepseek-v4.1.md) | Compares frozen-base decoder middle-block adapter (`31.5M` params, `0.0057%`, `vLLM` CUDA Graphs) vs native encoder `Looped CED` with last-round KV sharing (`36.8×` global KV reduction at `T=8`). |
 
 [![Six loop designs: tied transitions, block vs layer repetition, token routing, gated checkpoint conversion, cross-loop KV memory and latent world-state refinement.](assets/methods.svg)](https://hyfine.github.io/loop-transformer-atlas/#map)
 
@@ -47,10 +54,12 @@ The November 26 survey indexes **376 papers in 13 families**, 17 model/release r
 | Follow a representative mechanism | [A · What can sharing do?](https://hyfine.github.io/loop-transformer-atlas/#lab/A) · [B · Build a looped model](https://hyfine.github.io/loop-transformer-atlas/#lab/B) · [C · Choose the depth](https://hyfine.github.io/loop-transformer-atlas/#lab/C) · [D · Convert a checkpoint](https://hyfine.github.io/loop-transformer-atlas/#lab/D) · [E · Run loops efficiently](https://hyfine.github.io/loop-transformer-atlas/#lab/E) · [F · Refine non-text states](https://hyfine.github.io/loop-transformer-atlas/#lab/F) |
 | Find a paper, implementation or checkpoint | [Search the library](https://hyfine.github.io/loop-transformer-atlas/#library) · [Primary-source casebook](docs/routes.en.md) · [Per-link visit records](data/visits.csv) |
 
-## Frontier notebook · 26 November 2026
+## Frontier notebook · updated December 2026
 
 | Public date | What changed | Why it matters |
 |---|---|---|
+| Dec 8 | [MiMiMo (`arXiv:2612.13385v1`)](https://arxiv.org/abs/2612.13385v1) · [EN](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.en.md) / [ZH](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.zh.md) | First controlled 700B MoE looping study (Xiaomi): tying only the 384 routed experts (`+0.74%` params) matches `+38%` depth upcycling, resists multi-epoch memorization, and cuts agentic rollout tokens by `11%–36%`. |
+| Dec 1–4 | [Looped DeepSeek-V4.1 (`v4.1`)](docs/looped-deepseek-v4.1.md) · [Looped CED](https://arxiv.org/abs/2611.13378) | Two orthogonal routes on a 552B asymmetric CED: a `31.5M` frozen-base decoder-middle adapter (`vLLM` CUDA Graphs) vs encoder-side looping with last-round KV sharing (`36.8×` KV reduction at `T=8`). |
 | Nov 25 | [Mixture-of-Loops Transformer](https://arxiv.org/abs/2611.34923v1) · [code](https://github.com/hustvl/MoLT) | A loop can pass KV memory from earlier positions instead of the same position’s residual. That changes what can run in parallel. |
 | Nov 23 | [GLM-5.4](https://z.ai/blog/glm-5.4) · [LoopRes](https://arxiv.org/abs/2611.31094v2) | Two retrofit strategies: continue training a gated 28-layer block run twice, or learn to read selected residuals from earlier loops. The former is a publisher disclosure, the latter a preprint. |
 | Nov 17–18 | [SenseNova-Loop-9B](https://github.com/OpenSenseNova/SenseNova-Loop) · [LoopCache](https://arxiv.org/abs/2611.24301v1) | The first exposes a two-stream, shared-middle decoder; the second schedules speculative verification to reduce long-context KV traffic. Not the same kind of memory saving. |
