@@ -79,17 +79,19 @@ export const deepDives = [
       '路线 A 的 64k 全精度对照样本量仅 n=53；路线 B 在 552B 上测的是服务显存与吞吐，质量消融在 90M–340M CED 完成。'
     ],
     docs: {
-      zh: 'docs/looped-deepseek-v4.1.md'
+      en: 'deep-dives/2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.en.md',
+      zh: 'deep-dives/2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.zh.md',
+      sources: 'deep-dives/2026-12-looped-deepseek-v4.1/figures/SOURCES.md'
     },
     heroFigure: {
-      path: 'assets/methods.svg',
+      path: 'deep-dives/2026-12-looped-deepseek-v4.1/figures/deepseek_v41_two_routes.svg',
       alt: [
-        'Loop Transformer Atlas six-method schematic',
-        'Loop Transformer Atlas 六类循环方法示意图'
+        'DeepSeek-V4.1-Flash 40-layer asymmetric CED backbone comparing Route A (Decoder L24–35 retrofit) and Route B (Encoder L2–19 Looped CED)',
+        'DeepSeek-V4.1-Flash 40 层非对称 CED 底座与两条正交循环路线对照图（路线 A 解码器 L24–35 改造 vs 路线 B 编码器 L2–19 原生循环）'
       ],
       credit: [
-        'Atlas schematic; full Mermaid architecture & execution diagrams embedded inside the guide.',
-        '图谱方法示意图；完整 Mermaid 架构与流程图见深读正文。'
+        'Dedicated Atlas schematic of DeepSeek-V4.1-Flash (arXiv:2609.19969), Route A (v4.1), and Route B (Looped CED, arXiv:2611.13378). Full guide also embeds Figures 1, 4 & 5 from arXiv:2611.13378.',
+        'DeepSeek-V4.1-Flash（arXiv:2609.19969）双路线专属架构图；完整精读另直接嵌入 Looped CED（arXiv:2611.13378）Figure 1、4、5 原论文图表。'
       ]
     }
   }

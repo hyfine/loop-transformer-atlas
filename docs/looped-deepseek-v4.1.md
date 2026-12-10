@@ -1,3 +1,5 @@
+> **新版双语图解入口**：本文已升级并收纳至统一精读目录 [deep-dives/2026-12-looped-deepseek-v4.1/](../deep-dives/2026-12-looped-deepseek-v4.1/README.md)（提供[简体中文图解版](../deep-dives/2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.zh.md)、[English Deep Dive](../deep-dives/2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.en.md)、40 层专属 SVG 架构图、`Looped CED` 原论文图表及[网页端直读](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#deep-dives/looped-deepseek-v4.1)）。此原路径予以保留以防历史链接失效。
+
 # Looped DeepSeek-V4.1 技术详解：把循环深度植入 552B 非对称 CED 架构的两种路线
 
 > **文档定位**：本文基于全网公开技术博客、论文、源码与权重卡（截至 2026-12-08），结合本图谱 [《Loop Transformer 技术全景》](../survey/Loop_Transformer_Survey_zh_illustrated.md) 的四层十三族体系（`F01–F13`）与六类方法视角（`A–F`），系统拆解如何将 **Recurrent Depth（循环深度）** 应用于 552B 参数的 **DeepSeek-V4.1-Flash** 模型，完整覆盖**底座结构约束、改了哪些层、数学与代码怎么改、如何低成本训练与高效推理、实测结果与审计边界**，以及与 GLM-5.4、SenseNova-Loop-9B、Dory1.0-4B、Ouro、MoLT 等代表模型的横向对比。

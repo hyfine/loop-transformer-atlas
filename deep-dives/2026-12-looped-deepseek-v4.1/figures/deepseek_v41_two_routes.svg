@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="650" viewBox="0 0 1320 650" role="img" aria-label="Looped DeepSeek-V4.1-Flash 40-Layer Asymmetric CED: Route A (Decoder L24-35 Retrofit) vs Route B (Encoder L2-19 Looped CED)">
+  <defs>
+    <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#334155"/></marker>
+    <marker id="arr-orange" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 z" fill="#d9531e"/></marker>
+    <marker id="arr-blue" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 z" fill="#1d63e0"/></marker>
+    <style>
+      .bg{fill:#f8fafc}
+      .panel{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.4;rx:12}
+      .title{font:700 20px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;fill:#0f172a}
+      .sub{font:500 12.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;fill:#475569}
+      .h3{font:700 14.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;fill:#0f172a}
+      .lbl{font:700 12px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;fill:#0f172a}
+      .sm{font:500 11px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;fill:#334155}
+      .mono{font:600 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#334155}
+      .tag-o{fill:#fff3ed;stroke:#d9531e;stroke-width:1.5;rx:8}
+      .tag-b{fill:#eff6ff;stroke:#1d63e0;stroke-width:1.5;rx:8}
+      .tag-g{fill:#f0fdfa;stroke:#0f766e;stroke-width:1.4;rx:8}
+      .tag-n{fill:#f1f5f9;stroke:#64748b;stroke-width:1.2;rx:8}
+      .tag-kv{fill:#fef3c7;stroke:#d97706;stroke-width:1.5;rx:8}
+      .pill-o{fill:#d9531e}
+      .pill-b{fill:#1d63e0}
+      .pill-txt{font:700 10.5px ui-monospace,SFMono-Regular,monospace;fill:#ffffff}
+    </style>
+  </defs>
+
+  <rect class="bg" width="1320" height="650" rx="14"/>
+  <text x="32" y="36" class="title">Looped DeepSeek-V4.1-Flash (552B MoE · 40-Layer Asymmetric CED): Two Orthogonal Loop Routes</text>
+  <text x="32" y="56" class="sub">Base: L0–L19 Encoder (CSA2 KV sources L2/L8/L14) · L20 Decoder Global KV Boundary · L21–L39 Decoder (read-only global KV + 128-tok SWA · 4-stream mHC · DSpark L37–39)</text>
+
+  <path d="M210,96 L210,76 L1098,76 L1098,94" fill="none" stroke="#1d63e0" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-blue)"/>
+  <text x="640" y="71" text-anchor="middle" class="mono" fill="#1d63e0">Route B loops Encoder L2–L19 (global KV sources)</text>
+
+  <!-- LEFT PANEL: 40-Layer Base Backbone -->
+  <rect class="panel" x="28" y="96" width="368" height="528"/>
+  <text x="46" y="122" class="h3">(a) 40-Layer Base Backbone (552B MoE)</text>
+  <text x="46" y="140" class="sm">Total global KV: 2.5 compressed entries/tok (~1.6 KB)</text>
+
+  <rect class="tag-n" x="46" y="154" width="332" height="44"/>
+  <text x="58" y="172" class="lbl">L0–L1 · Prelude (SWA-Only, w=128)</text>
+  <text x="58" y="189" class="sm">L1 includes Engram external n-gram memory</text>
+
+  <rect class="tag-b" x="46" y="214" width="332" height="72"/>
+  <text x="58" y="233" class="lbl" fill="#1e40af">L2–L19 · Encoder Core (18 Layers)</text>
+  <text x="58" y="250" class="sm">3× CSA2 Full KV sources: L2, L8, L14 (ratio=2)</text>
+  <text x="58" y="267" class="sm">L14 includes Engram · 1.5 compressed KV/tok</text>
+
+  <rect class="tag-kv" x="46" y="302" width="332" height="54"/>
+  <text x="58" y="322" class="lbl" fill="#92400e">L20 · Encoder–Decoder KV Boundary</text>
+  <text x="58" y="340" class="sm">Produces the sole Decoder Global KV + index K</text>
+
+  <rect class="tag-n" x="46" y="372" width="332" height="44"/>
+  <text x="58" y="390" class="lbl">L21–L23 · Decoder Prelude (3 Layers)</text>
+  <text x="58" y="407" class="sm">Read-only L20 KV + 128-tok SWA · mHC anchor a</text>
+
+  <rect class="tag-o" x="46" y="432" width="332" height="70"/>
+  <text x="58" y="451" class="lbl" fill="#9a3412">L24–L35 · Decoder Middle (12 Layers)</text>
+  <text x="58" y="469" class="sm">CSA2 Reindex at L24 / L28 / L32 (re-select Top-K)</text>
+  <text x="58" y="486" class="sm">Zero new global KV written (read-only L20 KV)</text>
+
+  <rect class="tag-g" x="46" y="518" width="332" height="38"/>
+  <text x="58" y="541" class="lbl" fill="#115e59">L36–L37 · Coda (L36 Reindex · L37 DSpark Tap 1)</text>
+
+  <rect class="tag-n" x="46" y="568" width="332" height="38"/>
+  <text x="58" y="591" class="lbl">L38–L39 + LM Head (DSpark Taps 2/3 · &lt;/think&gt;)</text>
+
+  <line x1="212" y1="198" x2="212" y2="212" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="212" y1="286" x2="212" y2="300" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="212" y1="356" x2="212" y2="370" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="212" y1="416" x2="212" y2="430" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="212" y1="502" x2="212" y2="516" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="212" y1="556" x2="212" y2="566" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- MIDDLE PANEL: Route A -->
+  <rect class="panel" x="424" y="96" width="434" height="528"/>
+  <rect class="pill-o" x="442" y="110" width="112" height="22" rx="11"/>
+  <text x="453" y="125" class="pill-txt">ROUTE A · v4.1</text>
+  <text x="564" y="126" class="h3">Frozen-Base Decoder Retrofit</text>
+  <text x="442" y="148" class="sm">Jason Titus (Dec 2026) · 100% frozen 552B + 31.5M (0.0057%) adapter</text>
+
+  <rect class="tag-n" x="442" y="162" width="398" height="52"/>
+  <text x="454" y="181" class="lbl">1. Frozen L0–L23 (Single Pass · Prefill Unchanged)</text>
+  <text x="454" y="199" class="sm">Outputs 4-stream mHC anchor (a, pre_23) &amp; fixed L20 global KV</text>
+
+  <rect class="tag-o" x="442" y="232" width="340" height="70"/>
+  <text x="454" y="251" class="lbl" fill="#9a3412">2. WorkspaceEntry (4-Stream mHC Gate)</text>
+  <text x="454" y="269" class="mono">x_p = a + tanh(gs_p)(ŝ_{p-1} − a) + gm_p·Δ_p</text>
+  <text x="454" y="287" class="sm">Stream-tied convex gs (~6.9% open) + rank-128 residual</text>
+
+  <rect class="tag-o" x="442" y="320" width="340" height="96"/>
+  <text x="454" y="339" class="lbl" fill="#9a3412">3. Recurrent Core: L24–L35 (T = 2 or 3 passes)</text>
+  <text x="454" y="357" class="sm">• Pass 0: zero LoRA (bit-identical to stock base)</text>
+  <text x="454" y="373" class="sm">• Pass p≥1: 8-site Stem LoRA (attn + shared expert, r=16)</text>
+  <text x="454" y="389" class="sm">• 384 routed experts frozen · isolated 128-tok SWA</text>
+  <text x="454" y="405" class="sm">• L24/28/32 re-run CSA2 Indexer on L20 global KV</text>
+
+  <path d="M782,368 L820,368 L820,266 L790,266" fill="none" stroke="#d9531e" stroke-width="2.3" marker-end="url(#arr-orange)"/>
+  <text x="830" y="308" class="mono" fill="#d9531e" transform="rotate(90 830 308)">loop s_{p-1}</text>
+
+  <rect class="tag-g" x="442" y="434" width="398" height="60"/>
+  <text x="454" y="453" class="lbl" fill="#115e59">4. Optional LoopCD-Hidden (ω = 0.3, zero extra FLOPs)</text>
+  <text x="454" y="470" class="mono">s_out = rms_match(s_f + ω·(s_f − s_ref), s_f)</text>
+  <text x="454" y="485" class="sm">Rescues 1.75-bit Mac long-chain drift (+18.2 pts on all33)</text>
+
+  <rect class="tag-n" x="442" y="510" width="398" height="96"/>
+  <text x="454" y="529" class="lbl">5. Coda L36–L37 (LoRA) → Frozen L38–L39 + Head</text>
+  <text x="454" y="547" class="sm">• Freezing L38–39 eliminates low-bit &lt;/think&gt; loops (0/37)</text>
+  <text x="454" y="564" class="sm">• Preserves native DSpark speculative speedup (1.50–1.58×)</text>
+  <text x="454" y="581" class="sm">• Serving: vLLM Full Decode CUDA Graphs (506 tok/s @ c=36)</text>
+  <text x="454" y="597" class="sm">• Runs on CUDA vLLM, Apple sushi, AMD libosmos, DGX Spark</text>
+
+  <line x1="612" y1="214" x2="612" y2="230" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="612" y1="302" x2="612" y2="318" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="612" y1="416" x2="612" y2="432" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="612" y1="494" x2="612" y2="508" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- RIGHT PANEL: Route B -->
+  <rect class="panel" x="886" y="96" width="406" height="528"/>
+  <rect class="pill-b" x="904" y="110" width="146" height="22" rx="11"/>
+  <text x="914" y="125" class="pill-txt">ROUTE B · 2611.13378</text>
+  <text x="1060" y="126" class="h3">Native Looped CED</text>
+  <text x="904" y="148" class="sm">Leng et al. (Nov 2026) · Encoder loop + Last-Round KV Sharing</text>
+
+  <rect class="tag-n" x="904" y="162" width="370" height="46"/>
+  <text x="916" y="181" class="lbl">1. Non-Recurrent Prelude: L0–L1</text>
+  <text x="916" y="198" class="sm">Single pass SWA (w=128) + L1 Engram lookup</text>
+
+  <rect class="tag-b" x="904" y="226" width="312" height="114"/>
+  <text x="916" y="246" class="lbl" fill="#1e40af">2. Looped Encoder: L2–L19 (T = 4 or 8)</text>
+  <text x="916" y="264" class="sm">• Iteratively refines global KV sources</text>
+  <text x="916" y="280" class="sm">  L2, L8, and L14 every round</text>
+  <text x="916" y="297" class="sm">• Stochastic-depth training (Poisson r̄=8)</text>
+  <text x="916" y="313" class="sm">  induces a contractive fixed point</text>
+  <text x="916" y="329" class="sm">• L14 Engram table fetched once (round 1)</text>
+
+  <path d="M1216,308 L1254,308 L1254,248 L1224,248" fill="none" stroke="#1d63e0" stroke-width="2.3" marker-end="url(#arr-blue)"/>
+  <text x="1264" y="266" class="mono" fill="#1d63e0" transform="rotate(90 1264 266)">T = 4 / 8</text>
+
+  <rect class="tag-kv" x="904" y="358" width="370" height="76"/>
+  <text x="916" y="378" class="lbl" fill="#92400e">3. Last-Round KV Sharing (Zero KV Growth)</text>
+  <text x="916" y="396" class="sm">• Overwrites L2/L8/L14 KV with final round only</text>
+  <text x="916" y="412" class="sm">• Global KV stays 1.6 KB/tok (36.8× smaller at T=8)</text>
+  <text x="916" y="427" class="sm">• Lossless quality (ΔBPB ≤ 0.0002 on 150M–340M)</text>
+
+  <rect class="tag-n" x="904" y="452" width="370" height="154"/>
+  <text x="916" y="472" class="lbl">4. Single-Pass L20 + Decoder L21–L39</text>
+  <text x="916" y="490" class="sm">• L20 projects refined final Decoder Global KV once</text>
+  <text x="916" y="507" class="sm">• Prefill skips L21–L39 (supports asymmetric T_p &lt; T_d)</text>
+  <text x="916" y="528" class="lbl" fill="#1e40af">SGLang 552B Serving (4×GB200, T=8):</text>
+  <text x="916" y="546" class="sm">• 128K concurrency: OOM → 38 req (199.2 tok/s/GPU)</text>
+  <text x="916" y="563" class="sm">• 8K/1K throughput: 3.6× (ShareGPT 5.0×)</text>
+  <text x="916" y="580" class="sm">• Multi-turn agent median TTFT: 345s → 11.6s (29.7×)</text>
+  <text x="916" y="596" class="sm">• Note: 552B tests measure serving cost/capacity, not quality</text>
+
+  <line x1="1060" y1="208" x2="1060" y2="224" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="1060" y1="340" x2="1060" y2="356" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="1060" y1="434" x2="1060" y2="450" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <path d="M378,466 C402,466 402,368 438,368" fill="none" stroke="#d9531e" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-orange)"/>
+</svg>

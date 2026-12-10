@@ -16,6 +16,7 @@ let zh = new URL(location.href).searchParams.get('lang') === 'zh';
 let tab, mapView='tree', selected='huginn', labFamily='B', model='glm', diveId='', step=0, timer, rounds=2;
 let archive, archiveError, loading, shelfPage = 0, query = '', shelfScope = 'survey', treeFit = false;
 let section='digest', plate=0, reader, corpus, surveyLoading=false, surveyError='', shelfFamily='';
+let diveReader, diveLoading=false, diveError='';
 const original='survey/Loop_Transformer_Survey_zh_illustrated.md', workbook='survey/Loop_Transformer_Landscape.xlsx';
 const tr = (en,cn)=>zh ? cn : en;
 const t = pair=>pair[Number(zh)];
@@ -85,18 +86,41 @@ function overview(){
   <section>${heading('04',tr('Frontier notebook','前沿手记'),tr('November 2026 · New mechanisms and releases, not a leaderboard.','2026 年 11 月 · 按新机制与新发布选录，不按跑分排名。'))}<div class="tools"><a href="#directions">${tr('Compare research directions →','对照最新技术方向 →')}</a><a href="#models/glm">${tr('Inside GLM-5.4 →','深读 GLM-5.4 →')}</a></div><div class="grid">${tags.map(id=>{const w=byId[id];return `<a class="card" style="--accent:${families[w.family].color}" href="${dossiers.some(d=>d.id===id)?'#models/'+id:mapHref('tree',id)}"><span class="meta">${w.date} · ${esc(w.venue)}</span><h3>${w.name} →</h3><p>${t(w.finding)}</p></a>`}).join('')}</div></section>`;
 }
 
+async function loadDeepDives(){
+  if(diveReader||diveLoading||diveError)return;
+  diveLoading=true;
+  try{
+    const r=await fetch('data/deep-dives-reader.json');if(!r.ok)throw new Error(`deep-dives-reader: HTTP ${r.status}`);
+    diveReader=await r.json();
+  }catch(error){diveError=String(error);}
+  finally{diveLoading=false;if(tab==='deepdives')render();}
+}
 function deepDivesView(){
-  const list = diveId ? deepDives.filter(d=>d.id===diveId) : deepDives;
   const switcherItems = [['#deep-dives',tr('All papers','全部论文'),!diveId],...deepDives.map(d=>[`#deep-dives/${d.id}`,d.name,d.id===diveId])];
-  return heading('DEEP DIVES',t(chapters.deepdives),tr('Standalone bilingual deep dives on landmark and newly released Looped Transformer papers. Each entry pairs original paper figures with verified numbers, cross-model comparisons, and explicit boundaries.','面向重要及最新循环 Transformer 论文的独立中英深读专栏。每篇均附原论文高清图与出处、完整数据核验、全景横向对比及适用边界。'))+
+  const header = heading('DEEP DIVES',t(chapters.deepdives),tr('Standalone bilingual deep dives on landmark and newly released Looped Transformer papers. Read the complete guides with original paper figures, verified tables, and explicit boundaries directly in your browser.','面向重要及最新循环 Transformer 论文的独立中英深读专栏。可直接在网页内阅读完整讲解、原论文高清图表、完整数据核验与适用边界。'))+
     `<div class="tools"><a href="${repo}deep-dives/README${zh?'.zh-CN':''}.md">${tr('Browse deep-dives/ on GitHub','在 GitHub 浏览 deep-dives/ 目录')} ↗</a><a href="${repo}deep-dives/TEMPLATE.md">${tr('Template for future papers','新增论文精读模板')} ↗</a></div>`+
-    switcher(tr('Filter deep dives','筛选精读论文'),switcherItems)+
-    list.map(d=>`<article class="plate dossier" style="margin-bottom:1.4rem;border-top:3px solid ${d.accent}"><div class="meta">${d.date} · ${esc(d.org)} · ${esc(t(d.scale))} · ${d.families.join(' / ')}</div>
-      <h2>${esc(t(d.title))}</h2><p class="lede">${esc(t(d.summary))}</p>
-      <div class="survey-figure"><figure><a href="${esc(d.heroFigure.path)}"><img src="${esc(d.heroFigure.path)}" alt="${esc(t(d.heroFigure.alt))}" decoding="async"></a><figcaption>${esc(t(d.heroFigure.credit))}</figcaption></figure></div>
+    switcher(tr('Choose a deep dive','选择精读论文'),switcherItems);
+  if(!diveId){
+    return header+deepDives.map(d=>`<article class="plate dossier" style="margin-bottom:1.4rem;border-top:3px solid ${d.accent}"><div class="meta">${d.date} · ${esc(d.org)} · ${esc(t(d.scale))} · ${d.families.join(' / ')}</div>
+      <h2><a href="#deep-dives/${d.id}" style="color:inherit;text-decoration:none">${esc(t(d.title))} →</a></h2><p class="lede">${esc(t(d.summary))}</p>
+      <div class="survey-figure"><figure><a href="#deep-dives/${d.id}"><img src="${esc(d.heroFigure.path)}" alt="${esc(t(d.heroFigure.alt))}" decoding="async"></a><figcaption>${esc(t(d.heroFigure.credit))}</figcaption></figure></div>
       <div class="grid" style="margin:.9rem 0">${d.metrics.map(m=>`<div class="card" style="--accent:${d.accent}"><p><b>${esc(t(m))}</b></p></div>`).join('')}</div>
       <p class="hint"><b>${tr('Boundaries & unmeasured scope','局限与未测边界')}:</b> ${esc(t(d.limit))}</p>
-      <div class="tools">${d.docs.zh?`<a class="primary" href="${repo}${d.docs.zh}">${tr('Read full Chinese deep dive','阅读中文完整深度讲解')} ↗</a>`:''}${d.docs.en?`<a class="primary" href="${repo}${d.docs.en}">${tr('Read full English deep dive','阅读英文完整深度讲解')} ↗</a>`:''}${d.docs.sources?`<a href="${repo}${d.docs.sources}">${tr('Figure sources & provenance','原图出处清单')} ↗</a>`:''}<a href="${esc(d.paperUrl)}">${esc(d.paperId)} ↗</a></div></article>`).join('');
+      <div class="tools"><a class="primary" href="#deep-dives/${d.id}">${tr('Read full deep dive here →','在此阅读完整精读全文 →')}</a>${d.docs.zh?`<a href="${repo}${d.docs.zh}">${tr('GitHub Markdown (中文)','GitHub 原文（中文）')} ↗</a>`:''}${d.docs.en?`<a href="${repo}${d.docs.en}">${tr('GitHub Markdown (EN)','GitHub 原文（EN）')} ↗</a>`:''}<a href="${esc(d.paperUrl)}">${esc(d.paperId)} ↗</a></div></article>`).join('');
+  }
+  const d = deepDives.find(x=>x.id===diveId) || deepDives[0];
+  void loadDeepDives();
+  const compiled = diveReader?.[d.id]?.[lang()] || diveReader?.[d.id]?.en || diveReader?.[d.id]?.zh;
+  const body = diveError
+    ? `<p role="alert">${tr('Could not load deep dive text','精读正文载入失败')}: ${esc(diveError)} ${btn('retry-dives',tr('Retry','重试'))}</p>`
+    : !compiled
+      ? `<p role="status">${tr('Loading full deep dive…','正在加载完整深度讲解…')}</p>`
+      : `<nav class="dd-toc" aria-label="${tr('Sections in this deep dive','本文目录')}">${compiled.headings.map(h=>`<a href="#${esc(h.id)}" data-scroll="${esc(h.id)}">${esc(h.text)}</a>`).join('')}</nav><div class="deep-dive-article" lang="${zh?'zh-CN':'en'}">${compiled.html}</div>`;
+  return header+`<article class="plate dossier" style="border-top:3px solid ${d.accent}"><div class="meta">${d.date} · ${esc(d.org)} · ${esc(t(d.scale))} · ${d.families.join(' / ')}</div>
+    <h2>${esc(t(d.title))}</h2><p class="lede">${esc(t(d.summary))}</p>
+    <div class="grid" style="margin:.9rem 0">${d.metrics.map(m=>`<div class="card" style="--accent:${d.accent}"><p><b>${esc(t(m))}</b></p></div>`).join('')}</div>
+    <div class="tools">${d.docs.zh?`<a href="${repo}${d.docs.zh}">${tr('GitHub Markdown (中文)','GitHub 源码（中文）')} ↗</a>`:''}${d.docs.en?`<a href="${repo}${d.docs.en}">${tr('GitHub Markdown (EN)','GitHub 源码（EN）')} ↗</a>`:''}${d.docs.sources?`<a href="${repo}${d.docs.sources}">${tr('Figure provenance','原图出处清单')} ↗</a>`:''}<a href="${esc(d.paperUrl)}">${esc(d.paperId)} ↗</a><a href="#deep-dives">${tr('← All deep dives','← 返回全部精读')}</a></div>
+    ${body}</article>`;
 }
 
 const plateEnglish={
@@ -358,7 +382,7 @@ function render(){
   const treeScroll=main.querySelector('.tree-paper .chart')?.scrollLeft;
   const keyOpen=main.querySelector('.route-key')?.open;
   document.documentElement.lang=zh?'zh-CN':'en';
-  document.title=`${tab==='map'?t(views[mapView])+' · ':tab==='models'?caseName(model)+' · ':''}${t(chapters[tab])} · Loop Transformer Atlas`;
+  document.title=`${tab==='map'?t(views[mapView])+' · ':tab==='models'?caseName(model)+' · ':tab==='deepdives'&&diveId?(deepDives.find(d=>d.id===diveId)?.name||'')+' · ':''}${t(chapters[tab])} · Loop Transformer Atlas`;
   document.querySelector('#language').textContent=tr('中文','English');
   const nav=document.querySelector('#nav');
   nav.setAttribute('aria-label',tr('Atlas chapters','图谱章节'));
@@ -427,6 +451,7 @@ function handle(key,val){
     if(key==='next-page')shelfPage++;
     if(key==='retry')archiveError=undefined;
     if(key==='retry-survey')surveyError='';
+    if(key==='retry-dives')diveError='';
   }
   render();
 }
@@ -435,7 +460,11 @@ main.addEventListener('error',e=>{
   e.target.closest('figure').querySelector('[role=status]').hidden=false;
   e.target.closest('a').remove();
 },true);
-main.addEventListener('click',e=>{const el=e.target.closest('[data-do]');if(el)handle(el.dataset.do,el.dataset.value);});
+main.addEventListener('click',e=>{
+  const jump=e.target.closest('a[data-scroll]');
+  if(jump){e.preventDefault();document.getElementById(jump.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const el=e.target.closest('[data-do]');if(el)handle(el.dataset.do,el.dataset.value);
+});
 main.addEventListener('keydown',e=>{const el=e.target.closest('svg [role=button]');if(el&&['Enter',' '].includes(e.key)){e.preventDefault();handle(el.dataset.do,el.dataset.value);}});
 main.addEventListener('input',e=>{
   if(e.target.id==='scrub')stop();

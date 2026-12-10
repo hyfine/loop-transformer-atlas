@@ -11,7 +11,7 @@
 | 发布日期 | 模型 / 论文 | 机构与规模 | 所属技术族 / 视角 | 阅读版本 | 原始来源 | 一句话核心贡献 |
 |---|---|---|---|---|---|---|
 | **2026-12-08** | **[MiMiMo](2026-12-mimimo/README.md)** — *Scaling Looped Language Models: Regularization and Efficiency in Depth* | 小米 LLM-Core & 上海交大 · **708.9B MoE**（24B 激活，HySparse2） | `F04`（兼 `F03`/`F07`）· `B` / `D` | [简体中文](2026-12-mimimo/MiMiMo-Deep-Dive.zh.md) · [English](2026-12-mimimo/MiMiMo-Deep-Dive.en.md) · [10 张原图](2026-12-mimimo/figures/SOURCES.md) | [arXiv:2612.13385v1](https://arxiv.org/abs/2612.13385v1) | 在 700B Self-Decoder `L2–L23` 上验证 **Expert-Tied Loop**（仅 `+0.74%` 参数），追平 `+38%` 深度升级、对多轮重复数据展现显著结构自正则化（验证 Loss `-11%`），并减少 `11%–36%` Agent 生成 Token。 |
-| **2026-12-04** | **[Looped DeepSeek-V4.1](../docs/looped-deepseek-v4.1.md)** — *552B 非对称 CED 架构上的两条正交循环路线* | 社区开源（`v4.1`）& UCSD/清华/南大（`Looped CED`）· **552B MoE**（16B/8B 激活） | `F07` / `F08` · `D` / `E` | [简体中文](../docs/looped-deepseek-v4.1.md) *（保留原路径防断链）* | [技术博客](https://blog.tiltastech.com/projects/looped-deepseek-v41-recurrent-depth/) · [arXiv:2611.13378](https://arxiv.org/abs/2611.13378) | 对照冻结 552B 底座解码器中段适配器（`31.5M` 参数，`0.0057%`）与编码器原生 `Looped CED` 末轮 KV 共享（`T=8` 全局 KV 降 `36.8×`）。 |
+| **2026-12-04** | **[Looped DeepSeek-V4.1](2026-12-looped-deepseek-v4.1/README.md)** — *552B 非对称 CED 架构上的两条正交循环路线* | 社区开源（`v4.1`）& UCSD/清华/南大（`Looped CED`）· **552B MoE**（16B/8B 激活） | `F07` / `F08` · `D` / `E` | [简体中文](2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.zh.md) · [English](2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.en.md) · [4 张架构/原图](2026-12-looped-deepseek-v4.1/figures/SOURCES.md) | [技术博客](https://blog.tiltastech.com/projects/looped-deepseek-v41-recurrent-depth/) · [arXiv:2611.13378](https://arxiv.org/abs/2611.13378) | 对照冻结 552B 底座解码器中段适配器（`31.5M` 参数，`0.0057%`）与编码器原生 `Looped CED` 末轮 KV 共享（`T=8` 全局 KV 降 `36.8×`）。 |
 
 ## 后续新增论文精读的目录规范
 
@@ -33,4 +33,4 @@ deep-dives/
 
 1. **创建 `deep-dives/YYYY-MM-<slug>/`**：参考 [`TEMPLATE.md`](TEMPLATE.md) 提取原论文图片、撰写 `figures/SOURCES.md` 与中英双语精读文档（锚点使用显式 `<a id="..."></a>` 以通过自动校验）。
 2. **在 [`../data/deep-dives.mjs`](../data/deep-dives.mjs) 追加一条元数据**：网页版 `#deep-dives` 栏目与首页精选卡片将自动渲染，无需修改 HTML/JS。
-3. **更新目录并运行自动化核验**：同步更新本目录索引及根 `README.md` / `README.zh-CN.md`，执行 `node scripts/check-deep-dives.mjs` 确认所有链接、锚点、图片和双语字段无误后提交推送。
+3. **编译网页阅读器并运行自动化核验**：同步更新本目录索引及根 `README.md` / `README.zh-CN.md`，执行 `python3 scripts/build_deep_dives.py && node scripts/check-deep-dives.mjs` 生成站内全文数据并确认所有链接、锚点、图片和双语字段无误后提交推送。

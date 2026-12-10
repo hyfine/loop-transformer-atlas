@@ -21,7 +21,7 @@
 | 发布日期 | 模型 / 论文 | 机构与规模 | 阅读版本 | 一句话核心结论 |
 |---|---|---|---|---|
 | **2026-12-08** | **[MiMiMo](deep-dives/2026-12-mimimo/README.md)** · [arXiv:2612.13385v1](https://arxiv.org/abs/2612.13385v1) | 小米 LLM-Core & 上海交大 · **708.9B MoE**（24B 激活，HySparse2） | [简体中文](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.zh.md) · [English](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.en.md) · [10 张原图](deep-dives/2026-12-mimimo/figures/SOURCES.md) | Self-Decoder `L2–L23` 专家绑定循环（仅 `+0.74%` 参数）追平 `+38%` 深度升级，在多轮重复数据下呈现显著自正则化（验证 Loss `-11%`），并减少 `11%–36%` Agent 生成 Token。 |
-| **2026-12-04** | **[Looped DeepSeek-V4.1](docs/looped-deepseek-v4.1.md)** · [arXiv:2611.13378](https://arxiv.org/abs/2611.13378) | **552B MoE**（16B/8B 激活，非对称 CED + mHC） | [简体中文](docs/looped-deepseek-v4.1.md) | 对照冻结 552B 底座解码器中段适配器（`31.5M` 参数，`0.0057%`，`vLLM` CUDA Graph）与编码器原生 `Looped CED` 末轮 KV 共享（`T=8` 全局 KV 降 `36.8×`）。 |
+| **2026-12-04** | **[Looped DeepSeek-V4.1](deep-dives/2026-12-looped-deepseek-v4.1/README.md)** · [arXiv:2611.13378](https://arxiv.org/abs/2611.13378) | **552B MoE**（16B/8B 激活，非对称 CED + mHC） | [简体中文](deep-dives/2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.zh.md) · [English](deep-dives/2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.en.md) · [4 张图](deep-dives/2026-12-looped-deepseek-v4.1/figures/SOURCES.md) | 对照冻结 552B 底座解码器中段适配器（`31.5M` 参数，`0.0057%`，`vLLM` CUDA Graph）与编码器原生 `Looped CED` 末轮 KV 共享（`T=8` 全局 KV 降 `36.8×`）。 |
 
 [![六种循环方法：共享变换、逐块与逐层重访、按 token 分配深度、门控改造检查点、跨轮 KV 记忆，以及世界状态细化。](assets/methods.svg)](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#map)
 
@@ -59,7 +59,7 @@
 | 公开日期 | 进展 | 为什么值得看 |
 |---|---|---|
 | 12 月 8 日 | [MiMiMo（`arXiv:2612.13385v1`）](https://arxiv.org/abs/2612.13385v1) · [中文](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.zh.md)／[EN](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.en.md) | 小米首次在 700B MoE 上完成受控循环研究：仅共享 384 路由专家（`+0.74%` 参数）追平 `+38%` 深度升级，借权重绑定抵抗多轮数据过拟合，并减少 `11%–36%` Agent 生成 Token。 |
-| 12 月 1–4 日 | [Looped DeepSeek-V4.1（`v4.1`）](docs/looped-deepseek-v4.1.md) · [Looped CED](https://arxiv.org/abs/2611.13378) | 552B 非对称 CED 底座上的两条正交路线：`31.5M` 冻结底座解码器中段适配器（`vLLM` CUDA Graph）对比编码器原生循环 + 末轮 KV 共享（`T=8` 压缩 `36.8×`）。 |
+| 12 月 1–4 日 | [Looped DeepSeek-V4.1（`v4.1`）](deep-dives/2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.zh.md) · [EN](deep-dives/2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.en.md) · [Looped CED](https://arxiv.org/abs/2611.13378) | 552B 非对称 CED 底座上的两条正交路线：`31.5M` 冻结底座解码器中段适配器（`vLLM` CUDA Graph）对比编码器原生循环 + 末轮 KV 共享（`T=8` 压缩 `36.8×`）。 |
 | 11 月 25 日 | [Mixture-of-Loops Transformer](https://arxiv.org/abs/2611.34923v1) · [代码](https://github.com/hustvl/MoLT) | 跨轮可以传递更早位置的 KV 记忆，而非同位置的残差。这会改变哪些计算可以并行。 |
 | 11 月 23 日 | [GLM-5.4](https://z.ai/blog/glm-5.4) · [LoopRes](https://arxiv.org/abs/2611.31094v2) | 两种存量改造：前者继续训练一个执行两遍的 28 层门控块，后者学习选择和读取前几轮的残差。证据分别来自厂商披露和预印本。 |
 | 11 月 17–18 日 | [SenseNova-Loop-9B](https://github.com/OpenSenseNova/SenseNova-Loop) · [LoopCache](https://arxiv.org/abs/2611.24301v1) | 前者开放双流、中段共享的解码器；后者调度推测验证以减少长上下文 KV 访存。两者节省的不是同一种资源。 |

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -52,4 +53,18 @@ for (const name of docs) {
   }
 }
 
-console.log(`OK: ${deepDives.length} deep dives, ${docs.length} markdown files, ${linkCount} links/images/anchors verified.`);
+const reader = JSON.parse(read('data/deep-dives-reader.json'));
+for (const d of deepDives) {
+  assert(reader[d.id], `Missing compiled reader entry for ${d.id}`);
+  for (const lang of ['en', 'zh']) {
+    if (d.docs[lang]) {
+      const compiled = reader[d.id][lang];
+      assert(compiled && compiled.html && compiled.headings.length > 0, `Missing compiled ${lang} content for ${d.id}`);
+      assert.doesNotMatch(compiled.html, /<(?:script|iframe|object)\b|(?:src|href)="javascript:/i);
+    }
+  }
+}
+execFileSync('python3', ['scripts/build_deep_dives.py', '--check'], {cwd: root, stdio: 'pipe'});
+execFileSync(process.execPath, ['--check', 'assets/app.mjs'], {cwd: root, stdio: 'pipe'});
+
+console.log(`OK: ${deepDives.length} deep dives, ${docs.length} markdown files, ${linkCount} links/images/anchors, and compiled reader JSON verified.`);

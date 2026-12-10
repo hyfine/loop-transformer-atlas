@@ -34,4 +34,5 @@ Use explicit `<a id="sec-..."></a>` anchors so `scripts/check.mjs` verifies all 
 - [ ] Add one entry to `data/deep-dives.mjs` (powers the static website `#deep-dives` tab and homepage).
 - [ ] Add a row to `deep-dives/README.md`, `deep-dives/README.zh-CN.md`, `README.md`, and `README.zh-CN.md`.
 - [ ] Update the Frontier Notebook table in both root READMEs if applicable.
+- [ ] Run `python3 scripts/build_deep_dives.py` to update `data/deep-dives-reader.json` for in-browser reading.
 - [ ] Run `node scripts/check-deep-dives.mjs` from the repository root and confirm `OK:` with zero errors.
