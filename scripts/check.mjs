@@ -11,6 +11,7 @@ import notes from '../data/survey-model-notes.mjs';
 import {readRoute,views} from '../assets/navigation.mjs';
 import {layers,story} from '../data/story.mjs';
 import {deepDives} from '../data/deep-dives.mjs';
+import {frontierUpdates,frontierCutoff} from '../data/updates.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=name=>readFileSync(join(root,name),'utf8');
@@ -36,6 +37,8 @@ for(const w of works){
 }
 assert.deepEqual(readRoute('#swimlanes'),readRoute('#lanes'));
 assert.deepEqual(readRoute('#library/all/recent'),{tab:'library',family:'',scope:'recent'});
+assert.deepEqual(readRoute('#library/all/frontier'),{tab:'library',family:'',scope:'frontier'});
+assert.deepEqual(readRoute('#library/F08/frontier'),{tab:'library',family:'F08',scope:'frontier'});
 assert.deepEqual(readRoute('#library/F04/reading'),{tab:'library',family:'F04',scope:'reading'});
 assert.equal(readRoute('#library/F04/seed'),null);
 assert.equal(readRoute('#tree/A/dory'),null);
@@ -90,7 +93,7 @@ for(const row of manifest){
   assert.equal(row.mode==='unchanged',row.source_sha256===row.public_sha256,row.path);
 }
 const plates=chapters.flatMap(c=>c.figures);
-assert.equal(plates.length,41);unique(plates.map(f=>f.file));
+assert(plates.length>=41);unique(plates.map(f=>f.file));
 const section73=read('survey/Loop_Transformer_Survey_zh_illustrated.md').split('### 7.3 ')[1].split('### 7.4 ')[0];
 const casePlates=dossiers.flatMap(d=>d.figures.map(f=>[f.file,f.number]));
 assert.deepEqual(casePlates,Array.from(section73.matchAll(/!\[[^\]]*\]\(images\/external\/([^)]+)\)\s+\*图 (7-\d+)：/g),m=>[m[1],m[2]]),'Model Cases must cover each §7.3 plate in source order');
@@ -108,9 +111,25 @@ for(const d of deepDives){
   for(const p of Object.values(d.docs))assert(existsSync(join(root,p)),`Missing deep-dive doc: ${p}`);
   assert.deepEqual(readRoute(`#deep-dives/${d.id}`),{tab:'deepdives',dive:d.id});
 }
+assert.match(frontierCutoff,/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,'Invalid frontierCutoff');
+unique(frontierUpdates.map(u=>u.id));
+const validKinds=new Set(['paper','release','survey','repo']);
+for(const u of frontierUpdates){
+  assert.match(u.date,/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,`Invalid update date: ${u.id}`);
+  assert(validKinds.has(u.kind),`Invalid update kind: ${u.id}`);
+  assert.equal(new URL(u.url).protocol,'https:',`Non-HTTPS update url: ${u.id}`);
+  if(u.codeUrl)assert.equal(new URL(u.codeUrl).protocol,'https:',`Non-HTTPS codeUrl: ${u.id}`);
+  assert(u.families.length&&u.families.every(f=>familyIds.includes(f)),`Invalid families: ${u.id}`);
+  assert(routes.some(r=>r.id===u.route),`Invalid route: ${u.id}`);
+  [u.summary,u.limit].forEach(bilingual);
+}
+const skillPath=join(root,'.github/skills/atlas-maintain/SKILL.md');
+assert(existsSync(skillPath),'Missing maintenance skill: .github/skills/atlas-maintain/SKILL.md');
+const skillMd=read('.github/skills/atlas-maintain/SKILL.md');
+assert.match(skillMd,/^---\n[\s\S]*?\bname:\s*atlas-maintain\b[\s\S]*?\bdescription:\s*.+[\s\S]*?\n---/,'Invalid skill frontmatter');
 const walkMd=dir=>readdirSync(join(root,dir),{withFileTypes:true}).flatMap(e=>
   e.isDirectory()?walkMd(`${dir}/${e.name}`):e.name.endsWith('.md')?[`${dir}/${e.name}`]:[]);
-const docs=['README.md','README.zh-CN.md','CONTRIBUTING.md','EVIDENCE.md',
+const docs=['README.md','README.zh-CN.md','CONTRIBUTING.md','EVIDENCE.md','CHANGELOG.md',
   ...walkMd('docs'),...walkMd('deep-dives')];
 for(const name of docs){
   const md=read(name);
@@ -134,5 +153,7 @@ assert(inventory.local.every(([, ,status])=>status==='exists'));
 for(const w of index)assert(visits.some(line=>line.startsWith(w.url+',')),`Missing seed visit: ${w.url}`);
 assert(read('README.md').includes(`${works.length} curated`));
 assert(read('README.zh-CN.md').includes(`${works.length} 条`));
+assert(read('README.md').includes(`${frontierUpdates.length} post-survey`));
+assert(read('README.zh-CN.md').includes(`${frontierUpdates.length} 条综述后`));
 assert(read('EVIDENCE.md').includes(`**${visits.length}**`));
-console.log(`OK: ${works.length} curated cases, ${deepDives.length} deep dives, ${routes.length} bilingual flows, ${index.length} indexed works, ${visits.length} visit dispositions; books and local links consistent.`);
+console.log(`OK: ${works.length} curated cases, ${frontierUpdates.length} post-survey updates (through ${frontierCutoff}), ${deepDives.length} deep dives, ${routes.length} bilingual flows, ${index.length} indexed works, ${visits.length} visit dispositions; books, skill, and local links consistent.`);

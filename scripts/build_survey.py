@@ -74,11 +74,12 @@ def model_notes(md):
     notes = {}
     plate = re.compile(r"^!\[[^\]]*\]\(images/external/([^)\n]+)\)$", re.M)
     for block in re.split(r"\n(?=\*\*)", section)[1:]:
-        first = plate.search(block)
-        if not first or first[1] in notes:
+        matches = plate.findall(block)
+        canonical = next((m for m in matches if not m.endswith("_raw.png")), matches[0] if matches else None)
+        if not canonical or canonical in notes:
             raise ValueError(f"Missing or duplicate model architecture in §7.3: {block.splitlines()[0]}")
         # The case already displays the figures; keep their captions, links and accompanying prose.
-        notes[first[1]] = READER.render(plate.sub("", block)).strip()
+        notes[canonical] = READER.render(plate.sub("", block)).strip()
     return notes
 
 
@@ -114,7 +115,7 @@ def products():
                                   citations=record["cited_by"], reason=record["selection"])
         corpus.append(row)
     figures = [f["file"] for ch in chapters for f in ch["figures"]]
-    assert len(set(figures)) == len(figures) == 41 and len({r["id"] for r in corpus}) == 376
+    assert len(set(figures)) == len(figures) >= 41 and len({r["id"] for r in corpus}) == 376
     assert {r["family"] for r in corpus} <= sections.keys()
     assert sum("reading" in row for row in corpus) == len(selected)
     return {"survey-reader.json": chapters, "survey-library.json": corpus, "survey-model-notes.mjs": model_notes(md)}

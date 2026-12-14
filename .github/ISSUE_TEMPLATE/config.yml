@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Interactive Loop Transformer Atlas (Web Portal)
+    url: https://hyfine.github.io/loop-transformer-atlas/
+    about: Browse the 376-paper illustrated survey, post-survey frontier feed, interactive A–F map, and bilingual deep dives.
+  - name: Illustrated Chinese Survey (Full Single-Page Read)
+    url: https://github.com/hyfine/loop-transformer-atlas/blob/main/survey/Loop_Transformer_Survey_zh_illustrated.md
+    about: Read the complete November 26 illustrated survey directly on GitHub.

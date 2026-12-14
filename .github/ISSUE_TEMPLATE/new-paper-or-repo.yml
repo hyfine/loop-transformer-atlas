@@ -1,0 +1,62 @@
+name: Submit a New Paper, Model Release, or Repo
+description: Propose a new Looped / Recurrent-Depth Transformer paper, open-source repository, or model release for the Atlas.
+title: "[Paper/Repo]: "
+labels: ["new-entry", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to **Loop Transformer Atlas**!
+        Please provide primary-source links and explicit comparison regimes (equal-token, equal-FLOPs, fixed-checkpoint, or separately trained variants).
+  - type: input
+    id: title
+    attributes:
+      label: Paper / Model / Repository Name
+      placeholder: "e.g., MixLoop: Mixed-Depth Serving of Looped Language Models"
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Public Release / arXiv Date (YYYY-MM-DD)
+      placeholder: "2026-12-14"
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Primary Source URLs (arXiv / Publisher / Official GitHub / Hugging Face)
+      description: Only official author/organization links (no reposts or unrelated quantization mirrors).
+      placeholder: |
+        - Paper: https://arxiv.org/abs/XXXX.XXXXX
+        - Code: https://github.com/org/repo
+        - Weights: https://huggingface.co/org/model
+    validations:
+      required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: Primary A–F Research Lens
+      options:
+        - "A · What can sharing do? (Theory, expressivity, limits)"
+        - "B · Build a looped model (Pretraining, MoE, architecture)"
+        - "C · Choose the depth (Adaptive halting, token routing, exit objectives)"
+        - "D · Convert a checkpoint (Retrofitting, adapters, training-free)"
+        - "E · Run loops efficiently (KV cache, serving, speculative decoding, kernels)"
+        - "F · Refine non-text states (Graphs, VLA, world models, multimodal)"
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Mechanism & Key Measured Result (with Comparison Regime)
+      description: State the model scale, metric, baseline, and what was held fixed.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Evidence Boundary / Unmeasured Scope
+      description: What does this paper NOT prove or measure?
+    validations:
+      required: true

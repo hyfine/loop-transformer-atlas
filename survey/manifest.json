@@ -8,8 +8,8 @@
   {
     "path": "Loop_Transformer_Survey_zh_illustrated.md",
     "source_sha256": "b11114f971b5492b067b8bd813b25d98c1b3c410f94a764cef9b6f39daf18a13",
-    "public_sha256": "b11114f971b5492b067b8bd813b25d98c1b3c410f94a764cef9b6f39daf18a13",
-    "mode": "unchanged"
+    "public_sha256": "86bb0c940ab545965073213f703c46b59018f84133c8696edfe0a65cc15ab95e",
+    "mode": "updated"
   },
   {
     "path": "images/external/dory_architecture.jpg",
@@ -24,10 +24,22 @@
     "mode": "atlas-redraw"
   },
   {
+    "path": "images/external/glm54_architecture_raw.png",
+    "source_sha256": null,
+    "public_sha256": "21ac97daf201d19df84331a6e451683012743eb860e1e9b2d4d2e69e050163da",
+    "mode": "added-raw-plate"
+  },
+  {
     "path": "images/external/molt_architecture.png",
     "source_sha256": "4f7ec66ba63c5842aed5a8f570c3a7c3410d194f5fc3bb34a7f6a78fe08ca013",
     "public_sha256": "dc1d57f145f0d8c3cbff8066d92f88f97ddfc6031d9d735871eed64ba3cb2b0c",
     "mode": "atlas-redraw"
+  },
+  {
+    "path": "images/external/molt_architecture_raw.png",
+    "source_sha256": null,
+    "public_sha256": "4f7ec66ba63c5842aed5a8f570c3a7c3410d194f5fc3bb34a7f6a78fe08ca013",
+    "mode": "added-raw-plate"
   },
   {
     "path": "images/external/molt_attention_visibility.png",

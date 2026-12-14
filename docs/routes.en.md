@@ -79,6 +79,22 @@ An approximation analysis motivates loop-dependent scales: the same weights can 
 
 **Evidence boundary:** An approximation-rate result is about representable functions, not a guarantee about a trained checkpoint.
 
+### Depth Is Not Enough
+
+2026-12-08 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.12889v1)
+
+On a DAG compositional task ladder from prefix scans to arithmetic trees, looped Transformers extrapolate only at fixed operand offsets and fail once operand positions vary; restricting attention to true operand positions repairs extrapolation while adding iterations does not.
+
+**Evidence boundary:** Evaluated on synthetic algorithmic ladders (including a 3.5B pretrained looped model); isolates syntax-inference failure rather than measuring broad natural-language reasoning.
+
+### Depth Without Composition
+
+2026-12-10 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.17704v1)
+
+Across 52,827 real-fact queries on Ouro-1.4B/2.6B and Huginn-3.5B, extra loops boost single-hop accuracy yet fail latent two-hop composition: causal interventions show each loop recomputes from prompt tokens rather than chaining the prior loop’s bridge entity state.
+
+**Evidence boundary:** Characterizes current open pretrained looped checkpoints and synthetic fictional fine-tuning; does not prove latent two-hop composition is impossible under new training objectives.
+
 ---
 
 <a id="route-b"></a>
@@ -164,6 +180,22 @@ A 32-layer decoder executes its 24 middle layers twice. Two residual streams exc
 
 **Evidence boundary:** The published 4 + 24×2 + 4 layout explains effective depth, not the speed or parameter count of an untied 56-layer decoder.
 
+### Shallow Training, Deep Gains
+
+2026-12-02 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.03067v1)
+
+Across Looped-DiT, Ouro, Dory, Huginn, SenseNova-Loop and LoopVL, reward fine-tuning at shallow depths outperforms full-depth training under matched training-time budgets and transfers gains to deeper deployment passes.
+
+**Evidence boundary:** Requires shallow-pass rollouts to provide informative reward signals; when shallow outputs collapse, shallow reward fine-tuning loses leverage.
+
+### MiMiMo
+
+2026-12-08 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.13385v1)
+
+First controlled 700B MoE looping study (708.9B HySparse2): repeating self-decoder L2–L23 while tying only the 384 routed experts (+0.74% params) matches +38% depth upcycling on three agent benchmarks, lowers repeated-data val loss by 11% and cuts rollout tokens by 11%–36%.
+
+**Evidence boundary:** Equal-token (not equal-FLOPs) vs vanilla (69 vs 47 layer executions); fixed T=2; serving latency and Pass-1 global KV memory are not benchmarked.
+
 ---
 
 <a id="route-c"></a>
@@ -216,6 +248,14 @@ Train looped LMs with an entropy-regularized depth-allocation objective and up t
 Condition a shared transition on time and step size. A shortcut-consistency loss makes a short trajectory agree with a longer one.
 
 **Evidence boundary:** A budget chosen by a caller is different from a model independently deciding to stop each token.
+
+### Direct Mixture Optimization
+
+2026-12-09 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.14712v1)
+
+Treats depth exit probabilities and per-depth logits as a finite mixture and minimizes mixture negative log-likelihood directly instead of expected cross-entropy, improving language modeling, adaptive allocation and exit-depth KV reuse fidelity.
+
+**Evidence boundary:** Validated on 80M WikiText-103 and 135M FineWeb-Edu models; large-scale pretraining stability and serving latency remain open.
 
 ---
 
@@ -272,11 +312,19 @@ Z.ai reports continued training of GLM-5 with a 28-layer group run twice, per-pa
 
 ### LoopRes
 
-2026-11-23 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.31094v2)
+2026-11-23 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.31094v3)
 
 During adaptation a layer attends to outputs of recent earlier loops. Learned loop keys distinguish similar states; a short residual window discourages bypassing intermediate work.
 
 **Evidence boundary:** This is a trained retrofit. Its comparison against SFT at increased compute is not a training-free gain.
+
+### Looped DeepSeek-V4.1
+
+2026-12-04 · Release · [github.com](https://github.com/jasontitus/mlx-stq-trainer) · [github.com](https://github.com/jasontitus/dsv41-loop-eval) · [huggingface.co](https://huggingface.co/sliderforthewin/Looped-DeepSeek-V4.1-Flash) · [blog.tiltastech.com](https://blog.tiltastech.com/projects/looped-deepseek-v41-recurrent-depth/)
+
+Freezes all 552B weights of DeepSeek-V4.1-Flash and trains a 31.5M (0.0057%) decoder middle-block adapter (L24–L35) that preserves L38–39 DSpark speculative heads and runs inside vLLM CUDA Graphs.
+
+**Evidence boundary:** Full-precision 64k comparison slice has n=53 tasks, so small score gaps lie within statistical noise; community retrofit rather than matched-FLOP pretraining.
 
 ---
 
@@ -339,6 +387,46 @@ MoLT-R carries residual state; MoLT-KV restarts from embeddings and reads earlie
 
 **Evidence boundary:** The near-equal latency example is on the ~113M S-size configuration, not a timing measurement for the multi-billion-parameter models.
 
+### Looped CED
+
+2026-11-09 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.13378v1)
+
+Loops the encoder of an asymmetric Causal Encoder-Decoder under stochastic depth so every round shares the final round’s global KV. On 552B DeepSeek-V4.1-Flash at T=8 (4×GB200), it uses 36.8× less global KV per token and fits 38 128K requests.
+
+**Evidence boundary:** Language-modeling quality ablations run on 90M–340M dense CEDs; the 552B benchmark measures serving memory and throughput rather than 552B looped pretraining quality.
+
+### TALA
+
+2026-11-29 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.39694v2) · [github.com](https://github.com/ddshif/TALA)
+
+Token-Anchored Latent Attention shares one token-derived base latent across all layers and recursions plus compact stage latents; achieves 12× KV compression and 46.7% fewer FLOPs than MLA looped baselines at matched KV on 1.2B/100B-token pretraining.
+
+**Evidence boundary:** Requires pretraining with TALA latent projections; it is an architectural change rather than a drop-in retrofit for existing checkpoints.
+
+### LoopAhead
+
+2026-11-29 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.40037v1) · [github.com](https://github.com/whucs21Mzy/loopahead)
+
+Training-free foresight-guided self-speculative decoding uses early bonus logits in an online draft automaton and advances verified blocks via a wavefront pipeline, achieving 3.75–7.97× average greedy speedups over SGLang across six models.
+
+**Evidence boundary:** Reported speedups measure greedy decoding against SGLang autoregressive looped baselines, not sampled decoding or non-looped speculative engines.
+
+### MixLoop
+
+2026-12-09 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.15467v1)
+
+Model-system co-design for heterogeneous-budget serving: trains depth-specific LoRA adapters per target recurrence depth paired with loop-level scheduling and depth-aware memory management, achieving up to 2.36× throughput with lower latency.
+
+**Evidence boundary:** Speedup targets mixed-depth concurrent workloads and relies on depth-specific LoRA adapters rather than strictly identical weights across budgets.
+
+### LoopExit
+
+2026-12-10 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.17080v1)
+
+Exits prompt prefill midway with shared midpoint KV plus a local window w while keeping all R rounds in decode; delivers 1.92–1.98× 128K TTFT speedups and +2.78/+1.33 average gains on from-scratch 51B KDA / 69B MLA looped MoEs.
+
+**Evidence boundary:** Cuts prefill compute and persistent KV nearly in half, but autoregressive decode tokens still traverse all R serial rounds.
+
 ---
 
 <a id="route-f"></a>
@@ -383,3 +471,11 @@ Iterate a weight-tied action head on a latent action representation. At inferenc
 Condition a shared dynamics core on the encoded observation, previous state and action. Inner loops refine one transition; only the outer rollout advances simulated time.
 
 **Evidence boundary:** Spectral control of a state-retention component is not a blanket guarantee of accurate long rollouts in a new environment (§3).
+
+### Looped-WAM
+
+2026-11-26 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.36219v1)
+
+Applies a weight-shared looped Transformer to robotic World Action Modeling with adaptive test-time depth; evaluated on LIBERO-Plus, RoboTwin 2.0 and real-world manipulation, recurrent refinement reduces execution steps.
+
+**Evidence boundary:** Adaptive depth trades more per-step inner compute for fewer outer robot steps; results are bounded to simulation and controlled tabletop manipulation.

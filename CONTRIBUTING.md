@@ -4,6 +4,7 @@ For a new record, supply the primary paper or release, the indexed preprint/rele
 
 新增条目请给出原始来源、日期、机制及边界。数值必须带模型、指标和对照条件；预印本、会议、期刊、社区文章和厂商发布应当区分。不同轮数若是分别训练的模型，不能写成同一检查点的推理扫参。
 
+- [Post-survey frontier updates](data/updates.mjs) track verified papers, releases, surveys, and open-source repos published after the pinned November 26 survey snapshot (`376` papers). Use `npm run discover -- --since <YYYY-MM-DD> --include-github` (or invoke the built-in AI skill [`.github/skills/atlas-maintain/SKILL.md`](.github/skills/atlas-maintain/SKILL.md)) to find unindexed candidates automatically.
 - [Works](data/works.mjs) are shared by the website and offline casebooks; [routes](data/routes.mjs) hold the six classification cues and playable examples. Assign the primary route by the comparison discussed in the record, not every feature of a model. [Frontier chapters](data/frontier.mjs) link to the existing work IDs and distinguish published findings from proposed tests.
 - **Adding a new paper deep dive:** Create a self-contained folder `deep-dives/YYYY-MM-<slug>/` following [deep-dives/TEMPLATE.md](deep-dives/TEMPLATE.md) (bilingual `*.zh.md` / `*.en.md`, extracted original figures in `figures/` with `figures/SOURCES.md` provenance), register one metadata entry in [data/deep-dives.mjs](data/deep-dives.mjs), run `python3 scripts/build_deep_dives.py` to compile `data/deep-dives-reader.json` for the in-browser reader, and add a row to [deep-dives/README.md](deep-dives/README.md), [deep-dives/README.zh-CN.md](deep-dives/README.zh-CN.md), [README.md](README.md), and [README.zh-CN.md](README.zh-CN.md). Keep the pinned November 26 survey archive (`survey/`) untouched unless publishing a new full survey edition.
 - [Guides](docs/guide.en.md), [中文导读](docs/guide.zh.md) and both READMEs require editorial updates for changes to the synthesis. Avoid new evidence counts without reconciling [the ledger](EVIDENCE.md).
@@ -16,13 +17,12 @@ The primary reader follows the [illustrated edition](survey/README.md). Keep sou
 From the repository root, with Node 20+ and Python 3:
 
 ```sh
-node scripts/casebook.mjs
-node scripts/check-deep-dives.mjs
-node scripts/check.mjs
-python3 -m http.server 8000 --bind 127.0.0.1
+npm run build
+npm run check
+npm run serve
 ```
 
-Open `http://127.0.0.1:8000/` or `http://127.0.0.1:8000/?lang=zh#lab/F`. The published site is static: no framework, analytics, external fonts, model inference or build-time secrets. GitHub Pages serves `main` at `/`.
+Or run individual scripts directly (`node scripts/casebook.mjs`, `python3 scripts/build_survey.py`, `python3 scripts/build_deep_dives.py`, `node scripts/check-deep-dives.mjs`, `node scripts/check.mjs`). Open `http://127.0.0.1:8000/` or `http://127.0.0.1:8000/?lang=zh#library/all/frontier`. The published site is static: no framework, analytics, external fonts, model inference or build-time secrets. GitHub Pages serves `main` at `/`.
 
 ## Reproduce the seed audit (optional)
 

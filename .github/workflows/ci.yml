@@ -1,0 +1,39 @@
+name: Atlas CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: atlas-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build drift, schema & link checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build-only Python dependencies
+        run: python3 -m pip install --upgrade pip && python3 -m pip install markdown-it-py beautifulsoup4 openpyxl
+
+      - name: Verify generated casebooks, survey HTML, deep-dive reader & Atlas integrity
+        run: npm run check
+
+      - name: Verify discover_latest.py CLI syntax
+        run: python3 -m py_compile scripts/discover_latest.py scripts/build_survey.py scripts/build_deep_dives.py scripts/audit.py

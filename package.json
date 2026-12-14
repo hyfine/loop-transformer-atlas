@@ -1,0 +1,28 @@
+{
+  "name": "loop-transformer-atlas",
+  "version": "2026.12.14",
+  "private": true,
+  "description": "A bilingual, evidence-grounded field guide and interactive research atlas for Looped / Recurrent-Depth Transformers.",
+  "homepage": "https://hyfine.github.io/loop-transformer-atlas/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hyfine/loop-transformer-atlas.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:casebook": "node scripts/casebook.mjs",
+    "build:survey": "python3 scripts/build_survey.py",
+    "build:deep-dives": "python3 scripts/build_deep_dives.py",
+    "build": "npm run build:casebook && npm run build:survey && npm run build:deep-dives",
+    "check:casebook": "node scripts/casebook.mjs --check",
+    "check:survey": "python3 scripts/build_survey.py --check",
+    "check:deep-dives": "node scripts/check-deep-dives.mjs",
+    "check:atlas": "node scripts/check.mjs",
+    "check": "npm run check:casebook && npm run check:survey && npm run check:deep-dives && npm run check:atlas",
+    "discover": "python3 scripts/discover_latest.py",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1"
+  }
+}

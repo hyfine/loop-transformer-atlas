@@ -79,6 +79,22 @@ UT 学习迭代规则，可编程计算机的存在性证明则把规则写入�
 
 **证据边界:** 逼近速率刻画函数表示能力，并不保证训练好的检查点一定有效。
 
+### Depth Is Not Enough
+
+2026-12-08 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.12889v1)
+
+在从前缀扫描到算术树的 DAG 组合阶梯上，循环 Transformer 仅在操作数相对偏移固定时外推，位置变化即失效；把注意力约束到真实操作数位置可修复外推，单纯增加轮数无效。
+
+**证据边界:** 评测对象为可控合成算法阶梯（含 3.5B 预训练循环模型），精准定位句法推断瓶颈，但不能直接外推为自然语言全任务结论。
+
+### Depth Without Composition
+
+2026-12-10 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.17704v1)
+
+在 Ouro-1.4B/2.6B 与 Huginn-3.5B 的 52,827 条真实事实验证中，加轮提高单跳准确率但未能缩小隐式两跳组合鸿沟：因果干预表明每轮都从提示词重算，未复用上一轮形成的桥接实体状态。
+
+**证据边界:** 刻画的是现有预训练配方（Ouro、Huginn）与合成微调的缺陷，并不证明在显式鼓励跨轮状态接力的新目标下仍无法学会两跳组合。
+
 ---
 
 <a id="route-b"></a>
@@ -164,6 +180,22 @@ Huginn 重复整块（ABAB），Loopie 连续重复每层（AABB）。非线性�
 
 **证据边界:** 公开配置 4 + 24×2 + 4 解释有效深度，不能由此推断一个非共享 56 层模型的速度或参数量。
 
+### Shallow Training, Deep Gains
+
+2026-12-02 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.03067v1)
+
+在 Looped-DiT、Ouro、Dory、Huginn、SenseNova-Loop 与 LoopVL 六类模型上，等训练时长预算下浅层奖励微调优于全深度训练，且收益可经共享权重外推至更深推理轮次。
+
+**证据边界:** 前提是浅层输出仍能提供有效奖励信号；若浅层轨迹完全退化，浅层微调将失去抓手。
+
+### MiMiMo
+
+2026-12-08 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.13385v1)
+
+首次 700B MoE 受控循环研究（708.9B HySparse2）：重复 Self-Decoder L2–L23 且仅绑定 384 路由专家（+0.74% 参数），三项 Agent 基准追平 +38% 深度升级，多轮重复数据验证 Loss 降 11%，生成 Token 少 11%–36%。
+
+**证据边界:** 相对 Vanilla 为等训练 Token 对比（69 vs 47 层次执行）；固定 T=2；未披露真实推理时延与首遍全局 KV 显存开销。
+
 ---
 
 <a id="route-c"></a>
@@ -216,6 +248,14 @@ ACT 学停机概率，MoR 筛选 token，LoopFormer 接收外部预算。比较�
 用时间和步长调节共享变换，并通过捷径一致性损失对齐长短两条轨迹。
 
 **证据边界:** 调用者指定预算不等于模型为每个 token 自主决定停止。
+
+### Direct Mixture Optimization
+
+2026-12-09 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.14712v1)
+
+将各深度退出概率与预测分布视为有限混合模型，直接最小化混合负对数似然以替代期望交叉熵，同时改善语言建模质量、自适应深度分配与退出深度 KV 复用保真度。
+
+**证据边界:** 目前仅在 80M WikiText-103 与 135M FineWeb-Edu 模型上验证，十亿级以上预训练稳定性与服务延迟尚待检验。
 
 ---
 
@@ -272,11 +312,19 @@ ACT 学停机概率，MoR 筛选 token，LoopFormer 接收外部预算。比较�
 
 ### LoopRes
 
-2026-11-23 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.31094v2)
+2026-11-23 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.31094v3)
 
 适配时每层读取前几轮的输出，用可训练轮次键区分相近状态，并用有限窗口避免绕过中间计算。
 
 **证据边界:** 该方法需要训练。它与 SFT 在增加算力条件下的比较不是免训练增益。
+
+### Looped DeepSeek-V4.1
+
+2026-12-04 · Release · [github.com](https://github.com/jasontitus/mlx-stq-trainer) · [github.com](https://github.com/jasontitus/dsv41-loop-eval) · [huggingface.co](https://huggingface.co/sliderforthewin/Looped-DeepSeek-V4.1-Flash) · [blog.tiltastech.com](https://blog.tiltastech.com/projects/looped-deepseek-v41-recurrent-depth/)
+
+100% 冻结 552B DeepSeek-V4.1-Flash 原权重，仅在解码器中段 L24–L35 训练 31.5M（0.0057%）开放通道循环适配器，保留 L38–39 官方 DSpark 草稿器并支持 vLLM CUDA Graph。
+
+**证据边界:** 全精度 64k 六组对照样本量仅 n=53，细微分数差异在统计噪声内；属于低成本社区改造，非等算力预训练。
 
 ---
 
@@ -339,6 +387,46 @@ MoLT-R 传递残差状态；MoLT-KV 从嵌入重新开始，并读取前一轮�
 
 **证据边界:** 接近等延迟的例子测于约 113M 的 S 配置，并非数十亿参数模型的实测延迟。
 
+### Looped CED
+
+2026-11-09 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.13378v1)
+
+在非对称因果编解码器的编码器端施加随机深度循环，使各轮无损共享末轮全局 KV。在 4×GB200 上将 552B DeepSeek-V4.1-Flash 循环 8 轮，单 token 全局 KV 降低 36.8 倍，可容纳 38 个 128K 请求。
+
+**证据边界:** 语言建模质量消融在 90M–340M 稠密 CED 上完成；552B 实验测量的是服务显存与吞吐，而非 552B 循环预训练质量。
+
+### TALA
+
+2026-11-29 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.39694v2) · [github.com](https://github.com/ddshif/TALA)
+
+Token 锚定潜在注意力在所有物理层与循环轮次间共享一份由词嵌入导出的基础潜向量，再叠加紧凑的阶段潜向量；实现 12 倍 KV 压缩，在 1.2B/100B token 等 KV 预训练中比 MLA 循环基线省 46.7% FLOPs。
+
+**证据边界:** 需要原生预训练 TALA 潜在投影结构，属于架构级改动，不能零改造套用到现有检查点。
+
+### LoopAhead
+
+2026-11-29 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.40037v1) · [github.com](https://github.com/whucs21Mzy/loopahead)
+
+免训练的前瞻引导自投机解码利用早期 bonus logits 驱动在线草稿自动机，并以块波前流水推进验证；在六款模型、五项基准的贪心解码上相对 SGLang 自回归取得 3.75–7.97 倍平均加速。
+
+**证据边界:** 所报告加速比限定于贪心解码对比 SGLang 自回归循环基线，不直接等同于采样解码或对比非循环投机引擎。
+
+### MixLoop
+
+2026-12-09 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.15467v1)
+
+面向异构算力预算请求的模型-系统协同服务方案：按目标总循环深度独立训练低秩适配器，配合轮级调度与深度感知显存管理，吞吐提升最高 2.36 倍且降低延迟。
+
+**证据边界:** 加速收益针对混合深度并发负载，且依赖分深度 LoRA 适配器，而非所有预算完全共享同一组权重。
+
+### LoopExit
+
+2026-12-10 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.17080v1)
+
+预填充在中段提前退出并共享中段 KV 与局部滑窗 w，解码期仍保留完整 R 轮；在 128K 上下文取得 1.92–1.98 倍首字延迟加速，并在 51B KDA / 69B MLA 循环 MoE 上较非循环基线提升 +2.78 / +1.33 分。
+
+**证据边界:** 将预填充算力与常驻 KV 压缩近半，但并未消除解码阶段逐 token 的 R 轮串行依赖。
+
 ---
 
 <a id="route-f"></a>
@@ -383,3 +471,11 @@ MoLT-R 传递残差状态；MoLT-KV 从嵌入重新开始，并读取前一轮�
 共享动力学核以观测编码、上一状态及动作为条件。内循环细化一次转移，只有外层 rollout 才推进模拟时间。
 
 **证据边界:** 控制状态保持分量的谱性质，不等于在新环境中长程预测必然准确（第 3 节）。
+
+### Looped-WAM
+
+2026-11-26 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.36219v1)
+
+将共享权重的循环 Transformer 引入机器人世界动作模型（WAM）并支持推理期自适应深度；在 LIBERO-Plus、RoboTwin 2.0 与真机操作中，循环细化减少了完成任务所需的执行步数。
+
+**证据边界:** 自适应深度是用更高的单步内部计算换取更少的外层执行步，实测范围限于仿真与受控桌面操作。

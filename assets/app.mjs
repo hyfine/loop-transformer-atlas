@@ -4,6 +4,7 @@ import {directions,dossiers} from '../data/frontier.mjs';
 import {chapters,views,readRoute} from './navigation.mjs';
 import {story,layers} from '../data/story.mjs';
 import {deepDives} from '../data/deep-dives.mjs';
+import {frontierUpdates,frontierCutoff} from '../data/updates.mjs';
 import modelNotes from '../data/survey-model-notes.mjs';
 
 const repo = 'https://github.com/hyfine/loop-transformer-atlas/blob/main/';
@@ -71,19 +72,26 @@ function storyPaths(){
 }
 
 function overview(){
-  const tags = ['molt','glm','loopres','loopcache','sense','arloop','dory'];
+  const tags = ['mimimo','looped-dsv41','loopexit','mixloop','depth-no-comp','depth-not-enough','tala','molt'];
+  const stats = [
+    ['376', tr('Archived survey papers','图解综述归档论文'), '#survey/digest'],
+    [String(frontierUpdates.length), tr(`Post-survey updates (${frontierCutoff})`,`综述后前沿增量（${frontierCutoff}）`), '#library/all/frontier'],
+    [String(works.length), tr('Curated mechanism cases','精读机制案例'), '#map'],
+    [String(deepDives.length), tr('Bilingual deep dives','中英长篇精读'), '#deep-dives']
+  ];
   return `<div class="split"><div>${kicker('RESEARCH ATLAS / VOL. 07')}<h1>${tr('One block.<br><em>Many depths.</em>','一组权重，<br><em>多轮计算。</em>')}</h1>
   <p class="lede">${tr('A Transformer can spend more compute before it writes its next token. Follow what changes inside the loop, what stays shared, and what one more pass actually costs.','Transformer 可以在写出下一个 token 前多算几轮。沿着环路看清：什么在变化，什么保持共享，再算一轮究竟要付出什么。')}</p>
-  <div class="tools"><a class="primary" href="#survey/digest">${tr('Start the illustrated survey →','从图解综述开始 →')}</a><a href="#survey/families">${tr('Jump to the 13 families','跳到十三个技术族')}</a></div>
+  <div class="tools"><a class="primary" href="#survey/digest">${tr('Start the illustrated survey →','从图解综述开始 →')}</a><a href="#library/all/frontier">${tr(`Browse ${frontierUpdates.length} latest updates →`,`浏览 ${frontierUpdates.length} 条最新前沿 →`)}</a><a href="#survey/families">${tr('Jump to the 13 families','跳到十三个技术族')}</a></div>
   <div class="tools"><strong>${tr('WeChat edition (中文)','微信公众号版')}</strong><a href="wechat/公众号正文.html">${tr('Read the illustrated article','点击阅览图文全文')}</a><a href="https://mp.weixin.qq.com/s/Poxa25iG-8ZYJcdpjBVsDg">${tr('Read the original in WeChat','在手机微信中阅读原文')} ↗</a></div>${sourceLinks()}</div>
   <div class="plate">${kicker('01 / DEPTH COUNTER')}<img src="assets/circuit.svg" alt="${tr('Prelude, recurrent core with feedback, and coda','前段编码、带状态反馈的共享核心与输出尾段')}">
   <div class="tools">${tr('Core visits','核心访问次数')} ${[1,2,4].map(r=>btn('round',`×${r}`,`data-value="${r}" aria-pressed="${r===rounds}"`)).join('')}</div>
   <div class="numbers"><span><b>32</b><small>${tr('distinct layers','独立层数')}</small></span><span><b>${4+24*rounds+4}</b><small>${tr('layer executions','执行层次')}</small></span><span><b>×${rounds}</b><small>${tr('middle block','中间块')}</small></span></div>
   <small>${tr('4 + 24R + 4. R=2 is the released','4 + 24R + 4。R=2 对应实际发布的')} <a href="#tree/B/sense">SenseNova-Loop-9B</a>${tr('; the other settings are arithmetic examples, not measured models.','；其他设置仅演示计算关系，并非实测模型。')}</small></div></div>
+  <div class="atlas-stats" aria-label="${tr('Atlas corpus scope','图谱收录规模')}">${stats.map(([n,label,href])=>`<a class="stat-pill" href="${href}"><b>${n}</b><span>${esc(label)}</span></a>`).join('')}</div>
   <section>${heading('02',tr('Latest paper deep dives','最新论文精读'),tr('Long-form, evidence-grounded guides on newly released frontier Looped Transformer models — with original figures, verified tables, and explicit boundaries.','针对最新前沿循环 Transformer 论文的长篇深度解析——直接引用原论文图表并注明出处、完整核验数值与实验边界。'))}<div class="tools"><a class="primary" href="#deep-dives">${tr('Browse all deep dives →','浏览全部论文精读 →')}</a><a href="${repo}deep-dives/README${zh?'.zh-CN':''}.md">${tr('GitHub catalog','GitHub 目录')} ↗</a></div><div class="grid">${deepDives.map(d=>`<article class="card" style="--accent:${d.accent}"><span class="meta">${d.date} · ${esc(d.org)} · ${d.families.join('/')}</span><h3><a href="#deep-dives/${d.id}">${esc(t(d.title))} →</a></h3><p>${esc(t(d.summary))}</p><div class="links">${d.docs.en?`<a href="${repo}${d.docs.en}">${tr('English guide','英文精读')} ↗</a>`:''}${d.docs.zh?`<a href="${repo}${d.docs.zh}">${tr('Chinese guide','中文精读')} ↗</a>`:''}<a href="${esc(d.paperUrl)}">${esc(d.paperId)} ↗</a></div></article>`).join('')}</div></section>
   <section>${heading('03',tr('Read the field as an argument','沿着研究问题读全景'),tr('The survey starts with one repeated update, follows six historical phases, locates 376 papers in thirteen families, and only then turns to models, trends and engineering choices. Choose your reading time.','先理解一次重访，再看六个阶段如何产生新问题，用四层十三族定位 376 篇论文；最后才讨论模型、趋势和工程选型。可按阅读时间选入口。'))}<a class="survey-cover" href="#survey/digest"><img src="survey/images/illustrated/g0_cover.png" alt="${tr('Illustrated survey: 376 papers, 13 families and 17 model or industry records','图解版封面：376 篇论文、13 个技术族、17 项模型或工业实践')}"></a>${storyPaths()}
   <div class="story-strip">${sectionOrder.map(s=>storyLink(s.id,`${s.number} · ${t(s.title)}`)).join('')}</div></section>
-  <section>${heading('04',tr('Frontier notebook','前沿手记'),tr('November 2026 · New mechanisms and releases, not a leaderboard.','2026 年 11 月 · 按新机制与新发布选录，不按跑分排名。'))}<div class="tools"><a href="#directions">${tr('Compare research directions →','对照最新技术方向 →')}</a><a href="#models/glm">${tr('Inside GLM-5.4 →','深读 GLM-5.4 →')}</a></div><div class="grid">${tags.map(id=>{const w=byId[id];return `<a class="card" style="--accent:${families[w.family].color}" href="${dossiers.some(d=>d.id===id)?'#models/'+id:mapHref('tree',id)}"><span class="meta">${w.date} · ${esc(w.venue)}</span><h3>${w.name} →</h3><p>${t(w.finding)}</p></a>`}).join('')}</div></section>`;
+  <section>${heading('04',tr('Frontier notebook','前沿手记'),tr(`Updated ${frontierCutoff} · New mechanisms, serving systems, compositional limits and releases, not a leaderboard.`,`更新至 ${frontierCutoff} · 按新机制、推理系统、组合边界与开源发布选录，不按跑分排名。`))}<div class="tools"><a class="primary" href="#library/all/frontier">${tr(`All ${frontierUpdates.length} post-survey updates →`,`查看全部 ${frontierUpdates.length} 条最新增量 →`)}</a><a href="#directions">${tr('Compare research directions →','对照最新技术方向 →')}</a><a href="#models/glm">${tr('Inside §7.3 models →','深读 §7.3 模型案例 →')}</a></div><div class="grid">${tags.map(id=>{const w=byId[id];return `<a class="card" style="--accent:${families[w.family].color}" href="${dossiers.some(d=>d.id===id)?'#models/'+id:mapHref('tree',id)}"><span class="meta">${w.date} · ${esc(w.venue)}</span><h3>${w.name} →</h3><p>${t(w.finding)}</p></a>`}).join('')}</div></section>`;
 }
 
 async function loadDeepDives(){
@@ -135,9 +143,11 @@ const plateEnglish={
   fig06_training_free_ode:'Refine a frozen residual update with substeps',fig07_plt_gain_cost:'PLT position shifts and loop-count trade-offs',
   g10_industry_routes:'Four deployment routes',g11_quadrant:'Qualitative cost and serving comparison',
   g12_decision_flow:'Engineering decision tree',glm54_architecture:'GLM-5.4: a gated two-pass retrofit',
+  glm54_architecture_raw:'GLM-5.4: publisher architecture plate',
   sensenova_loop_architecture:'SenseNova: two-stream middle-block reuse',sensenova_loop_scaling_zh:'SenseNova: matched train/test loop counts',
   dory_architecture:'Dory: normalized input, core and output',ouro_looplm_architecture:'Ouro: exit training vs inference',
-  molt_attention_visibility:'MoLT: signals visible across visits',molt_architecture:'U-MoLT: construct memory, then read it'
+  molt_attention_visibility:'MoLT: signals visible across visits',molt_architecture:'U-MoLT: construct memory, then read it',
+  molt_architecture_raw:'U-MoLT: author architecture plate'
 };
 const sourceArt=Object.fromEntries([
   ['molt_attention_visibility.png','https://github.com/hustvl/MoLT/blob/1313b83adf05f666726bf009014f5f50ae345b23/assets/molt_attention_visibility.png'],
@@ -278,7 +288,7 @@ function trajectory(){
     if(!i||year(v)!==year(dates[i-1]))g+=txt(x(i),i%2?26:14,year(v),'class="small" text-anchor="middle"');
     g+=action('tick',i,`${v.date} · ${v.name}`,circle(x(i),y(v.family),i===tick?9:6,i<=tick?families[v.family].color:'#394951',i===tick));
   });
-  return `<p class="hint">${tr('Play or scrub from ACT to MoLT. One horizontal step is one publication or release, not elapsed time; same-month items need not have appeared in this order.','从 ACT 到 MoLT，可播放也可拖动。横向每步是一个论文或发布事件，不代表等长时间；同月条目不保证先后。')}</p>
+  return `<p class="hint">${tr(`Play or scrub from ${dates[0].name} to ${dates.at(-1).name}. One horizontal step is one publication or release, not elapsed time; same-month items need not have appeared in this order.`,`从 ${dates[0].name} 到 ${dates.at(-1).name}，可播放也可拖动。横向每步是一个论文或发布事件，不代表等长时间；同月条目不保证先后。`)}</p>
     <div class="plate">${legend()}${svg(x(dates.length-1)+30,248,tr('Chronological trajectories','各路线时间轨迹'),g)}
     <div class="tools">${btn('play',timer?tr('Pause','暂停'):tr('Play','播放'))}<label>${tr('Record','事件')} <input id="scrub" type="range" min="0" max="${dates.length-1}" value="${tick}"> ${tick+1}/${dates.length}</label></div></div>`;
 }
@@ -289,13 +299,13 @@ function researchMap(){
     <dl>${routes.map(r=>`<dt><a href="${mapHref(mapView,r.example)}">${r.id} · ${t(r.title)}</a></dt><dd>${t(r.criterion)} <b>${byId[r.example].name}</b></dd>`).join('')}</dl>
     <p>${tr('When several labels fit, we choose the comparison discussed in the record. GLM-5.4 has a cache design, but here its main question is how to convert GLM-5 (D). Dory is a trained model, but our map entry examines its last-loop KV cache (E). Neither classification excludes the other contributions.','有交叉时，按条目正在分析的那组证据确定主类。GLM-5.4 也改了缓存，但这里关心如何从 GLM-5 改造，因此归 D；Dory 也有训练配方，但本条聚焦最后一轮 KV，因此归 E。主类不排除它的其他贡献。')}</p></details>`;
   return heading('04–06',t(chapters.map),tr('Classify the question, not the model: Huginn asks how to train a repeated block (B); MoR asks which tokens should revisit it (C); LoopCache asks how to read less memory during decoding (E). Switch views without losing your selected work.','按研究问题分类，而不是给模型贴标签：Huginn 问怎样训练共享块（B），MoR 问哪些 token 应该再算一轮（C），LoopCache 问解码时怎样少读缓存（E）。切换下方视角会保留当前作品。'))+
-    `<p class="hint">${tr('This interactive overlay covers 32 case notes in six A–F reading lenses. For all 376 papers use the survey taxonomy and its timeline.','本交互叠图覆盖 32 条案例，按 A–F 六个提问视角阅读。综述的全量 376 篇采用四层十三族口径。')} ${storyLink('taxonomy')} · ${storyLink('lanes')}</p>`+guide+switcher(tr('Map views','地图视角'),Object.entries(views).map(([v,label])=>[mapHref(v),t(label),v===mapView]))+
+    `<p class="hint">${tr(`This interactive overlay covers ${works.length} case notes in six A–F reading lenses. For all 376 archived survey papers use the survey taxonomy and its timeline, or browse the ${frontierUpdates.length} post-survey updates in the library.`,`本交互叠图覆盖 ${works.length} 条案例，按 A–F 六个提问视角阅读。综述归档的 376 篇采用四层十三族口径，综述后新增的 ${frontierUpdates.length} 条进展可在论文库中按技术族检索。`)} ${storyLink('taxonomy')} · ${storyLink('lanes')}</p>`+guide+switcher(tr('Map views','地图视角'),Object.entries(views).map(([v,label])=>[mapHref(v),t(label),v===mapView]))+
     `<div class="map-view" aria-label="${t(views[mapView])}">${({tree,lanes,time:trajectory})[mapView]()}</div>`+
     inspector(w)+`<div class="links"><a href="#lab/${w.family}">${tr('Trace a representative mechanism','查看该类的代表流程')} →</a>${dossiers.some(d=>d.id===w.id)?`<a href="#models/${w.id}">${tr('Read the full model case','阅读该模型深读')} →</a>`:''}</div>`;
 }
 
 function researchDirections(){
-  return heading('09',t(chapters.directions),tr('November 2026 · Four open design decisions. For each one, compare the published mechanisms, the actual measurement and the experiment that would distinguish them.','2026 年 11 月 · 四个仍未定论的设计选择。每个方向分别看：方法改了什么、现有证据说明什么、下一步怎样验证。'))+
+  return heading('09',t(chapters.directions),tr(`Updated ${frontierCutoff} · ${directions.length} open design decisions. For each one, compare the published mechanisms, the actual measurement and the experiment that would distinguish them.`,`更新至 ${frontierCutoff} · ${directions.length} 个仍未定论的核心设计选择。每个方向分别看：方法改了什么、现有证据说明什么、下一步怎样验证。`))+
     `<div class="direction-grid">${directions.map((d,i)=>`<article class="card direction">
       ${kicker(`0${i+1} / ${tr('RESEARCH QUESTION','研究问题')}`)}<h3>${t(d.title)}</h3><p>${t(d.changed)}</p>
       <h4>${tr('What the evidence shows','已有证据')}</h4><p>${t(d.observed)}</p>
@@ -349,13 +359,22 @@ function lab(){
 function filterRows(){
   const key=query.trim().toLowerCase();
   const cards=dates.map(w=>({title:w.name,meta:`${w.date} · ${w.venue} · ${t(families[w.family].title)}`,url:`#tree/${w.family}/${w.id}`,text:[...w.finding,...w.limit].join(' ')}));
+  const frontier=frontierUpdates.filter(u=>!shelfFamily||u.families.includes(shelfFamily)).map(u=>({
+    title:`${u.name} — ${u.title}`,
+    meta:`${u.date} · ${u.kind.toUpperCase()} · ${u.paperId} · ${u.families.join('/')} · ${tr('Route','路线')} ${u.route}`,
+    url:u.url,
+    codeUrl:u.codeUrl,
+    summary:t(u.summary),
+    limit:t(u.limit),
+    text:[u.id,u.name,u.title,u.paperId,...u.families,u.route,...u.summary,...u.limit].join(' ')
+  }));
   const seed=(archive||[]).map(a=>({title:a.title,meta:`${a.year} · ${tr('Discovery index','检索索引')} · ${a.category}${a.titleReview?' · '+tr('Check current title: ','请核对当前标题：')+a.observedTitle:''}`,url:a.url,text:[...a.tags,a.observedTitle].join(' ')}));
   const book=(corpus||[]).filter(r=>(!shelfFamily||r.family===shelfFamily)&&(shelfScope!=='reading'||r.reading)&&(shelfScope!=='recent'||r.recent));
   if(shelfScope==='recent')book.sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   const papers=book.map(r=>({title:r.title,meta:`${r.date} · ${r.family} · ${t(story.find(s=>s.id===r.family).title)}`,url:`https://arxiv.org/abs/${r.reading?.version||r.recent||r.id}`,text:[r.id,r.method,r.reading?.method||''].join(' ')}));
-  const rows=(shelfScope==='cards'?cards:shelfScope==='seed'?seed:papers).filter(r=>(r.title+' '+r.meta+' '+r.text).toLowerCase().includes(key));
+  const rows=(shelfScope==='frontier'?frontier:shelfScope==='cards'?cards:shelfScope==='seed'?seed:papers).filter(r=>(r.title+' '+r.meta+' '+r.text).toLowerCase().includes(key));
   const slice=rows.slice(shelfPage*20,shelfPage*20+20);
-  return `<p class="hint">${rows.length} ${tr('matching records in this collection','条记录符合当前集合与筛选')}</p><ul class="shelf">${slice.map(v=>`<li><a href="${esc(v.url)}">${esc(v.title)}</a><br><small>${esc(v.meta)}</small></li>`).join('')}</ul><div class="tools">${btn('prev-page',tr('Previous','上一页'),shelfPage===0?'disabled':'')} ${shelfPage+1}/${Math.max(1,Math.ceil(rows.length/20))} ${btn('next-page',tr('Next','下一页'),(shelfPage+1)*20>=rows.length?'disabled':'')}</div>`;
+  return `<p class="hint">${rows.length} ${tr('matching records in this collection','条记录符合当前集合与筛选')}</p><ul class="shelf">${slice.map(v=>`<li><a href="${esc(v.url)}"${/^https:/.test(v.url)?' target="_blank" rel="noopener"':''}>${esc(v.title)}</a>${v.codeUrl?` · <a class="shelf-code" href="${esc(v.codeUrl)}" target="_blank" rel="noopener">${tr('Code ↗','代码 ↗')}</a>`:''}<br><small>${esc(v.meta)}</small>${v.summary?`<p class="shelf-summary">${esc(v.summary)}</p><p class="shelf-limit"><b>${tr('Boundary','边界')}:</b> ${esc(v.limit)}</p>`:''}</li>`).join('')}</ul><div class="tools">${btn('prev-page',tr('Previous','上一页'),shelfPage===0?'disabled':'')} ${shelfPage+1}/${Math.max(1,Math.ceil(rows.length/20))} ${btn('next-page',tr('Next','下一页'),(shelfPage+1)*20>=rows.length?'disabled':'')}</div>`;
 }
 async function loadArchive(){
   if(archive||loading||archiveError)return;
@@ -368,11 +387,12 @@ async function loadArchive(){
 }
 function library(){
   const bookScope=['survey','reading','recent'].includes(shelfScope);
+  const familyScope=bookScope||shelfScope==='frontier';
   if(bookScope)void loadSurvey();else if(shelfScope==='seed')void loadArchive();
-  return heading('§11',tr('Paper library','论文库'),tr('Browse the workbook by its primary F family, or narrow to ten selected papers per family. The 32 case notes and 333-entry discovery seed are supplementary collections, not additional papers.','按工作簿主族浏览 376 篇，或只看每族十篇的选读。32 条案例与 333 条种子是补充入口，不能与主库相加。'))+sourceLinks()+
+  return heading('§11',tr('Paper library','论文库'),tr(`Browse the pinned 376-paper workbook by F family, switch to the ${frontierUpdates.length} post-survey updates (through ${frontierCutoff}), or explore ${works.length} curated case notes and the 333-entry discovery seed. Collections overlap and must not be added together.`,`按工作簿主族浏览定格的 376 篇综述主库，或切换到更新至 ${frontierCutoff} 的 ${frontierUpdates.length} 条综述后前沿增量、${works.length} 条精读案例与 333 条种子索引。各集合存在重叠，不能直接相加。`))+sourceLinks()+
   `<div class="links"><a href="${repo}EVIDENCE.md">${tr('Search & audit method','检索与审阅方法')}</a><a href="data/visits.csv">${tr('Per-URL ledger (CSV)','逐链接审计表（CSV）')}</a><a href="${repo}docs/routes.${lang()}.md">${tr('Offline casebook','离线案例手册')}</a></div>
-  <div class="tools"><label>${tr('Search','搜索')} <input id="search" type="search" value="${esc(query)}" placeholder="MoLT / KV / F08"></label><label>${tr('Collection','集合')} <select id="scope">${options([['survey',tr('Survey · 376','综述 · 376')],['reading',tr('Reading selection · 130','精选 · 130')],['recent',tr('Recent releases · 43','近期增量 · 43')],['cards',tr('Case notes · 32','案例 · 32')],['seed',tr('Discovery seed · 333','种子索引 · 333')]],shelfScope)}</select></label>
-  ${bookScope?`<label>${tr('Family','主族')} <select id="shelf-family">${options([['',tr('All families','全部技术族')],...story.filter(s=>/^F\d\d$/.test(s.id)).map(s=>[s.id,`${s.id} · ${t(s.title)}`])],shelfFamily)}</select></label>`:''}</div>
+  <div class="tools"><label>${tr('Search','搜索')} <input id="search" type="search" value="${esc(query)}" placeholder="MixLoop / TALA / KV / F08"></label><label>${tr('Collection','集合')} <select id="scope">${options([['survey',tr('Survey · 376','综述 · 376')],['frontier',tr(`Post-survey frontier · ${frontierUpdates.length}`,`综述后前沿增量 · ${frontierUpdates.length}`)],['reading',tr('Reading selection · 130','精选 · 130')],['recent',tr('Recent releases · 43','近期增量 · 43')],['cards',tr(`Case notes · ${works.length}`,`案例 · ${works.length}`)],['seed',tr('Discovery seed · 333','种子索引 · 333')]],shelfScope)}</select></label>
+  ${familyScope?`<label>${tr('Family','主族')} <select id="shelf-family">${options([['',tr('All families','全部技术族')],...story.filter(s=>/^F\d\d$/.test(s.id)).map(s=>[s.id,`${s.id} · ${t(s.title)}`])],shelfFamily)}</select></label>`:''}</div>
   ${bookScope&&!reader?surveyStatus():shelfScope==='seed'&&archiveError?`<p role="alert">${tr('Could not load the discovery index','无法载入种子索引')}: ${esc(archiveError)} ${btn('retry',tr('Retry','重试'))}</p>`:shelfScope==='seed'&&loading?`<p>${tr('Loading discovery index…','正在载入种子索引…')}</p>`:''}<div id="results">${filterRows()}</div>`;
 }
 function render(){

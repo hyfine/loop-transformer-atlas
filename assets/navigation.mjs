@@ -16,7 +16,7 @@ export function readRoute(hash){
   if(page==='library'&&key){
     const family=key==='all'?'':key;
     if(family&&!story.some(s=>s.id===family&&/^F\d\d$/.test(family)))return null;
-    if(id&&!['survey','reading','recent','cards','seed'].includes(id))return null;
+    if(id&&!['survey','reading','recent','frontier','cards','seed'].includes(id))return null;
     if(family&&['cards','seed'].includes(id))return null;
     return id?{tab:'library',family,scope:id}:{tab:'library',family};
   }

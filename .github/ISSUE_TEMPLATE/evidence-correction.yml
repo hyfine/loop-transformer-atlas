@@ -1,0 +1,19 @@
+name: Report an Evidence Error or Broken Link
+description: Flag an inaccurate metric, mismatched comparison regime, attribution issue, or broken link.
+title: "[Evidence Fix]: "
+labels: ["evidence-audit", "bug"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Affected File Path or Web Portal URL
+      placeholder: "e.g., data/works.mjs or https://hyfine.github.io/loop-transformer-atlas/#models/glm"
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is inaccurate or broken?
+      description: Quote the current statement/number and provide the primary-source citation showing the correction.
+    validations:
+      required: true

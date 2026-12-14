@@ -1,0 +1,24 @@
+name: Request a Bilingual Paper Deep Dive
+description: Nominate a landmark Looped Transformer paper or model for a long-form deep-dives/ guide.
+title: "[Deep Dive Request]: "
+labels: ["deep-dive"]
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: Paper Title & arXiv / Release URL
+      placeholder: "e.g., LoopExit (https://arxiv.org/abs/2612.17080v1)"
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why does this work merit a full deep dive?
+      description: Highlight architectural novelty, scale, serving impact, or counter-intuitive empirical findings.
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Specific technical questions or tables to verify
+      placeholder: "e.g., exact KV footprint math, comparison against Dory/Looped CED..."

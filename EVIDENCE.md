@@ -1,6 +1,12 @@
 # Evidence, scope and provenance · 证据与来源
 
-**Snapshot / 截止日期: 2026-11-26.** This is a curated synthesis, not a claim to enumerate the entire internet or a replication of model results. 本项目区分三件事：访问到了链接、核对了来源、独立复现了实验。前两者不能证明第三者。
+**Pinned survey snapshot / 图解综述快照: 2026-11-26** · **Post-survey frontier feed / 前沿增量更新至: 2026-12-14.** This is a curated synthesis, not a claim to enumerate the entire internet or a replication of model results. 本项目区分三件事：访问到了链接、核对了来源、独立复现了实验。前两者不能证明第三者。
+
+## Incremental frontier audit (2026-12-14) / 前沿增量核验
+
+Between November 26 and December 14, 2026, we queried the official arXiv Atom API (`scripts/discover_latest.py`), GitHub Search, and upstream commits in `asimfish/awesome_loop_transformer`. Full abstracts were read before classifying **22 verified post-snapshot entries** in [data/updates.mjs](data/updates.mjs) and promoting **12 landmark works** into the interactive `A–F` map ([data/works.mjs](data/works.mjs), now 44 curated records). Every added GitHub repository URL was probed via HTTP GET and required `200 OK`; one preprint-referenced repository (`Thinking-is-Talking`, `arXiv:2612.16395v1`) returned HTTP `404` on December 14 and was therefore omitted rather than committed as a dead link. Commit `4ce0f8b`'s two added raw architecture plates in `survey/images/external/` were reconciled into [survey/manifest.json](survey/manifest.json) with original `source_sha256` provenance preserved.
+
+2026 年 12 月 14 日增量核验通过官方 arXiv API 与 GitHub API 完成：全部 22 条综述后条目均已阅读完整摘要并核验对比口径，所有新增开源代码仓库均实测返回 HTTP `200`（其中一篇预印本标注的代码库返回 `404`，按证据原则未予收录）；同时修复了提交 `4ce0f8b` 新增两张架构原图导致的 `survey/manifest.json` 与编译产物漂移。
 
 ## The illustrated edition / 图解版主线
 
@@ -8,7 +14,7 @@ The [supplied survey](survey/Loop_Transformer_Survey_zh_illustrated.md) and its 
 
 ## Companion atlas evidence / 配套图谱的证据
 
-1. **32 curated records / 精读记录.** The [bilingual casebook](docs/routes.en.md) / [中文案例手册](docs/routes.zh.md) covers six editorial routes. Each record identifies a mechanism, a limitation and at least one primary source. A conference/journal label concerns the particular paper, not its associated model card. `arXiv` denotes the evidence used here, not a claim that the work never appeared elsewhere. Code and weights are separate artifact types. Preview and release can be separate dated records; membership is not descent.
+1. **44 curated records / 精读记录.** The [bilingual casebook](docs/routes.en.md) / [中文案例手册](docs/routes.zh.md) covers six editorial routes (32 in the initial November snapshot + 12 promoted through December 14). Each record identifies a mechanism, a limitation and at least one primary source. A conference/journal label concerns the particular paper, not its associated model card. `arXiv` denotes the evidence used here, not a claim that the work never appeared elsewhere. Code and weights are separate artifact types. Preview and release can be separate dated records; membership is not descent.
 2. **333 discovery records / 发现索引.** [Seed index](data/seed-index.json): bibliographic metadata adapted from the [public asimfish collection at the reviewed commit](https://github.com/asimfish/awesome_loop_transformer/tree/f84531abb70c08147d7def77e8197b5636e90260). Its broader scope includes neighboring latent-reasoning work. The `year` and category are the seed’s, not independent venue confirmations. We omit its abstracts/translations and add the observed page title. Six records had title similarity below 0.78 after removing the arXiv ID, punctuation and case; `titleReview` means **check the version**, not “wrong paper.” Neither the seed count nor its overlap with the curated set is a count of architectures.
 3. **URL-level audit / 逐链接审阅.** [Visits (CSV)](data/visits.csv) records the extracted target, HTTP result or exception, final target, observed title when available, origin file/page and disposition. [File inventory](data/seed-files.json) records source scope, local file checks and PDF text warnings. These are access observations, not peer review. A status of 200 alone is not evidence for a technical claim.
 
