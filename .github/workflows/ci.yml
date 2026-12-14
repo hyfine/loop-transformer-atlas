@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install build-only Python dependencies
-        run: python3 -m pip install --upgrade pip && python3 -m pip install markdown-it-py beautifulsoup4 openpyxl
+        run: python3 -m pip install --upgrade pip && python3 -m pip install -r scripts/requirements-build.txt
 
       - name: Verify generated casebooks, survey HTML, deep-dive reader & Atlas integrity
         run: npm run check

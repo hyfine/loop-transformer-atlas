@@ -1,0 +1,5 @@
+# Pinned build-only dependencies for deterministic HTML/JSON generation
+# (Not browser/runtime dependencies of the static GitHub Pages site.)
+markdown-it-py==2.2.0
+beautifulsoup4==4.13.4
+openpyxl==3.1.5
