@@ -72,7 +72,7 @@ function storyPaths(){
 }
 
 function overview(){
-  const tags = ['mimimo','looped-dsv41','loopexit','mixloop','depth-no-comp','depth-not-enough','tala','molt'];
+  const tags = ['hybrid-postloop','sinkloop','loopserve','selfloop-rl','cover-text','mimimo','loopexit','loopvim'];
   const stats = [
     ['376', tr('Archived survey papers','图解综述归档论文'), '#survey/digest'],
     [String(frontierUpdates.length), tr(`Post-survey updates (${frontierCutoff})`,`综述后前沿增量（${frontierCutoff}）`), '#library/all/frontier'],
@@ -359,22 +359,26 @@ function lab(){
 function filterRows(){
   const key=query.trim().toLowerCase();
   const cards=dates.map(w=>({title:w.name,meta:`${w.date} · ${w.venue} · ${t(families[w.family].title)}`,url:`#tree/${w.family}/${w.id}`,text:[...w.finding,...w.limit].join(' ')}));
-  const frontier=frontierUpdates.filter(u=>!shelfFamily||u.families.includes(shelfFamily)).map(u=>({
-    title:`${u.name} — ${u.title}`,
-    meta:`${u.date} · ${u.kind.toUpperCase()} · ${u.paperId} · ${u.families.join('/')} · ${tr('Route','路线')} ${u.route}`,
-    url:u.url,
-    codeUrl:u.codeUrl,
-    summary:t(u.summary),
-    limit:t(u.limit),
-    text:[u.id,u.name,u.title,u.paperId,...u.families,u.route,...u.summary,...u.limit].join(' ')
-  }));
+  const frontier=[...frontierUpdates]
+    .filter(u=>!shelfFamily||u.families.includes(shelfFamily))
+    .sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id))
+    .map(u=>({
+      title:`${u.name} — ${u.title}`,
+      kind:u.kind,
+      meta:`${u.date} · ${u.paperId} · ${u.families.join('/')} · ${tr('Route','路线')} ${u.route}`,
+      url:u.url,
+      codeUrl:u.codeUrl,
+      summary:t(u.summary),
+      limit:t(u.limit),
+      text:[u.id,u.kind,u.name,u.title,u.paperId,...u.families,u.route,...u.summary,...u.limit].join(' ')
+    }));
   const seed=(archive||[]).map(a=>({title:a.title,meta:`${a.year} · ${tr('Discovery index','检索索引')} · ${a.category}${a.titleReview?' · '+tr('Check current title: ','请核对当前标题：')+a.observedTitle:''}`,url:a.url,text:[...a.tags,a.observedTitle].join(' ')}));
   const book=(corpus||[]).filter(r=>(!shelfFamily||r.family===shelfFamily)&&(shelfScope!=='reading'||r.reading)&&(shelfScope!=='recent'||r.recent));
   if(shelfScope==='recent')book.sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   const papers=book.map(r=>({title:r.title,meta:`${r.date} · ${r.family} · ${t(story.find(s=>s.id===r.family).title)}`,url:`https://arxiv.org/abs/${r.reading?.version||r.recent||r.id}`,text:[r.id,r.method,r.reading?.method||''].join(' ')}));
   const rows=(shelfScope==='frontier'?frontier:shelfScope==='cards'?cards:shelfScope==='seed'?seed:papers).filter(r=>(r.title+' '+r.meta+' '+r.text).toLowerCase().includes(key));
   const slice=rows.slice(shelfPage*20,shelfPage*20+20);
-  return `<p class="hint">${rows.length} ${tr('matching records in this collection','条记录符合当前集合与筛选')}</p><ul class="shelf">${slice.map(v=>`<li><a href="${esc(v.url)}"${/^https:/.test(v.url)?' target="_blank" rel="noopener"':''}>${esc(v.title)}</a>${v.codeUrl?` · <a class="shelf-code" href="${esc(v.codeUrl)}" target="_blank" rel="noopener">${tr('Code ↗','代码 ↗')}</a>`:''}<br><small>${esc(v.meta)}</small>${v.summary?`<p class="shelf-summary">${esc(v.summary)}</p><p class="shelf-limit"><b>${tr('Boundary','边界')}:</b> ${esc(v.limit)}</p>`:''}</li>`).join('')}</ul><div class="tools">${btn('prev-page',tr('Previous','上一页'),shelfPage===0?'disabled':'')} ${shelfPage+1}/${Math.max(1,Math.ceil(rows.length/20))} ${btn('next-page',tr('Next','下一页'),(shelfPage+1)*20>=rows.length?'disabled':'')}</div>`;
+  return `<p class="hint">${rows.length} ${tr('matching records in this collection','条记录符合当前集合与筛选')}</p><ul class="shelf">${slice.map(v=>`<li>${v.kind?`<span class="kind-pill kind-${esc(v.kind)}">${esc(v.kind.toUpperCase())}</span> `:''}<a href="${esc(v.url)}"${/^https:/.test(v.url)?' target="_blank" rel="noopener"':''}>${esc(v.title)}</a>${v.codeUrl?` · <a class="shelf-code" href="${esc(v.codeUrl)}" target="_blank" rel="noopener">${tr('Code ↗','代码 ↗')}</a>`:''}<br><small>${esc(v.meta)}</small>${v.summary?`<p class="shelf-summary">${esc(v.summary)}</p><p class="shelf-limit"><b>${tr('Boundary','边界')}:</b> ${esc(v.limit)}</p>`:''}</li>`).join('')}</ul><div class="tools">${btn('prev-page',tr('Previous','上一页'),shelfPage===0?'disabled':'')} ${shelfPage+1}/${Math.max(1,Math.ceil(rows.length/20))} ${btn('next-page',tr('Next','下一页'),(shelfPage+1)*20>=rows.length?'disabled':'')}</div>`;
 }
 async function loadArchive(){
   if(archive||loading||archiveError)return;

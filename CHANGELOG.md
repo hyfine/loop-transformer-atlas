@@ -3,6 +3,19 @@
 All notable updates to **Loop Transformer Atlas** are documented here.
 The pinned November 26, 2026 illustrated survey archive (`survey/`, 376 papers, `F01–F13`) remains intact; subsequent papers, repos, deep dives, and engineering upgrades are tracked incrementally below.
 
+## [2026.12.22] — Late-December 2026 Frontier Sync & Portal/CI Refactor
+
+### Added
+- **20 newly verified post-snapshot entries (`data/updates.mjs`, 22 → 42, through `2026-12-22`)**: `OmegaLoop`, `Post-Training Loops in Hybrid LLMs`, `The Depth Tax`, `Spectral Sharpening & Statistical Overthinking`, `LoopLattice`, `Reasoning Under a Cover Text`, `LoopSafeDPO`, `DISA`, `Loop.xpu`, `Depth Is a Privacy Surface`, `Sharp Parameter-Computation Frontiers (ICLR 2027)`, `SelfLoop-RL`, `SinkLoop`, `LoopFlash`, `Do Loops Count as Reasoning Steps?`, `DeltaLoop`, `Looped Transformers: Parameter Efficiency to Test-Time Scaling` (survey), `Shared Feature Space & Loop Repair (SAE)`, `LoopServe`, and `LoopViM`.
+- **6 new curated `A–F` mechanism cases (`data/works.mjs`, 44 → 50)**: `LoopViM`, `LoopServe`, `SinkLoop`, `SelfLoop-RL`, `Cover-Text Latent CoT`, and `Post-Training Hybrid Loops`; regenerated `docs/routes.en.md` and `docs/routes.zh.md`.
+- **Verified code & model links**: added `shibing624/selfloop-rl` (+ 35B-A3B adapter), `Joey-Zhang04/SinkLoop`, `haonan-xiao/looped-overthinking`, `Inception3D/LoopViM`, and `ngocdaobao/Awesome-Looped-Transformers` (companion repo for `arXiv:2611.35712v2`); upgraded `SafeLoop` to `arXiv:2612.18672v2`.
+
+### Changed & Fixed
+- **Enriched all 6 open research directions (`data/frontier.mjs`)** with late-December evidence on hybrid post-training, attention-sink KV reuse, step-level serving, cover-text CoT monitorability, length-RL budget sensitivity, and all-depth safety/privacy.
+- **Refactored web library UX (`assets/app.mjs`, `assets/style.css`)**: sorted `#library/all/frontier` strictly newest-first, added color-coded `PAPER`/`REPO`/`RELEASE`/`SURVEY` kind badges, and refreshed `#overview` Frontier Notebook cards.
+- **Fixed duplicate URL output in `scripts/discover_latest.py`**: normalized trailing punctuation before set deduplication.
+- **Upgraded `.github/workflows/ci.yml`** to `actions/checkout@v7`, `actions/setup-node@v7`, and `actions/setup-python@v7` to eliminate Node.js 20 deprecation warnings on GitHub Actions runners.
+
 ## [2026.12.14] — December 2026 Frontier Sync, Refactor & AI Self-Update Skill
 
 ### Added

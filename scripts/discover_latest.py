@@ -103,8 +103,10 @@ def fetch_arxiv(since: str, max_results: int) -> list[dict]:
             authors = [a.find("a:name", ns).text for a in e.findall("a:author", ns)]
             comment_el = e.find("arxiv:comment", ns)
             comment = " ".join(comment_el.text.split()) if comment_el is not None and comment_el.text else ""
-            urls = sorted(set(re.findall(r"https?://[^\s\)\],;>\"']+", summary + " " + comment)))
-            code_urls = [u.rstrip(".") for u in urls if "github.com" in u or "huggingface.co" in u]
+            urls = sorted(
+                {u.rstrip(".,;)") for u in re.findall(r"https?://[^\s\)\],;>\"']+", summary + " " + comment)}
+            )
+            code_urls = [u for u in urls if "github.com" in u or "huggingface.co" in u]
             by_base[base_id] = {
                 "base_id": base_id,
                 "version_id": full_id,

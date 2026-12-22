@@ -95,6 +95,14 @@ Across 52,827 real-fact queries on Ouro-1.4B/2.6B and Huginn-3.5B, extra loops b
 
 **Evidence boundary:** Characterizes current open pretrained looped checkpoints and synthetic fictional fine-tuning; does not prove latent two-hop composition is impossible under new training objectives.
 
+### Cover-Text Latent CoT
+
+2026-12-19 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.32448v1)
+
+Distilling Dory-4B with first-loop input injection and last-loop KV memory solves 10–40-step sequential arithmetic under unrelated English cover text (44–45% vs 0% without CoT) with 99–100% intermediate recovery via J-lens, whereas per-loop KV fails to learn it.
+
+**Evidence boundary:** Measures ease of learning silent latent reasoning under explicit training pressure on synthetic arithmetic, not spontaneous covert computation in standard checkpoints.
+
 ---
 
 <a id="route-b"></a>
@@ -195,6 +203,14 @@ Across Looped-DiT, Ouro, Dory, Huginn, SenseNova-Loop and LoopVL, reward fine-tu
 First controlled 700B MoE looping study (708.9B HySparse2): repeating self-decoder L2–L23 while tying only the 384 routed experts (+0.74% params) matches +38% depth upcycling on three agent benchmarks, lowers repeated-data val loss by 11% and cuts rollout tokens by 11%–36%.
 
 **Evidence boundary:** Equal-token (not equal-FLOPs) vs vanilla (69 vs 47 layer executions); fixed T=2; serving latency and Pass-1 global KV memory are not benchmarked.
+
+### SelfLoop-RL
+
+2026-12-17 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.28220v1) · [github.com](https://github.com/shibing624/selfloop-rl) · [huggingface.co](https://huggingface.co/shibing624/SelfLoop-Qwen4-35B-A3B)
+
+Disentangles accuracy-gaining vs token-saving problems under length-rewarded RL on Ouro-1.4B/2.6B and frozen-backbone Qwen4-35B-A3B recurrence adapters: at 4K tokens on MATH-500, 110 problems drive +18.64 pp gain while 390 provide 72% of saved tokens.
+
+**Evidence boundary:** At 16K budget, Ouro-2.6B saves 31.7% tokens yet scores 1.8 points lower—showing short-budget accuracy gains do not automatically survive larger budgets.
 
 ---
 
@@ -326,6 +342,14 @@ Freezes all 552B weights of DeepSeek-V4.1-Flash and trains a 31.5M (0.0057%) dec
 
 **Evidence boundary:** Full-precision 64k comparison slice has n=53 tasks, so small score gaps lie within statistical noise; community retrofit rather than matched-FLOP pretraining.
 
+### Post-Training Hybrid Loops
+
+2026-12-21 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.35102v1)
+
+Post-training alone trains a gated two-pass middle block on 9B and 27B hybrid LLMs (freezing outer layers): +4.8/+4.7 pp at exact 1,024 thinking tokens; 27B hits 88.3% vs 86.0% at 65K budget with 50% fewer thinking tokens, and shared attention KV on 9B keeps 91% of gain.
+
+**Evidence boundary:** Equal-thinking-token comparisons still spend extra middle-block FLOPs per token; validated at fixed two-pass depth on hybrid backbones.
+
 ---
 
 <a id="route-e"></a>
@@ -427,6 +451,22 @@ Exits prompt prefill midway with shared midpoint KV plus a local window w while 
 
 **Evidence boundary:** Cuts prefill compute and persistent KV nearly in half, but autoregressive decode tokens still traverse all R serial rounds.
 
+### LoopServe
+
+2026-12-13 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.20507v1)
+
+Adds an intra-token Step Layer with declarative loop specs, bucketed wave dispatch, and zero-copy 2D KV translation; raises active GPU kernel time to 77–90% and serves 2.0× higher request rates than loop-sglang and 2.7× over patched vLLM at matched latency.
+
+**Evidence boundary:** Serving gains target adaptive or heterogeneous-depth concurrency where token-boundary batching suffers 36–76% control and memory bubbles.
+
+### SinkLoop
+
+2026-12-16 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.26528v2) · [github.com](https://github.com/Joey-Zhang04/SinkLoop)
+
+Diagnoses naive shallow-prefill KV reuse as a 21× attention-sink collapse; pins the first four tokens at full depth, applies unmaterialized Triton pre-RoPE scale-shift, and lazily deepens only 10% attended tokens, cutting prefix KV/prefill FLOPs 63–68% and serving 4× more 8K requests.
+
+**Evidence boundary:** Requires per-checkpoint scale-shift calibration and hits a copy-compatibility ceiling around 0.24–0.27 relative key drift.
+
 ---
 
 <a id="route-f"></a>
@@ -479,3 +519,11 @@ Condition a shared dynamics core on the encoded observation, previous state and 
 Applies a weight-shared looped Transformer to robotic World Action Modeling with adaptive test-time depth; evaluated on LIBERO-Plus, RoboTwin 2.0 and real-world manipulation, recurrent refinement reduces execution steps.
 
 **Evidence boundary:** Adaptive depth trades more per-step inner compute for fewer outer robot steps; results are bounded to simulation and controlled tabletop manipulation.
+
+### LoopViM
+
+2026-12-07 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.11715v2) · [github.com](https://github.com/Inception3D/LoopViM)
+
+Couples dense visual features with a compact persistent working memory updated across recurrent passes; matches full-attention 3D reconstruction (DVLT) with 4.7× less compute and 3–12× speedups at 1,000 views.
+
+**Evidence boundary:** Validated on multi-view 3D reconstruction; memory-slot capacity trades off fine-grained spatial detail against quadratic attention cost.

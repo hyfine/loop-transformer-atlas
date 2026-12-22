@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/hyfine/loop-transformer-atlas/actions/workflows/ci.yml"><img src="https://github.com/hyfine/loop-transformer-atlas/actions/workflows/ci.yml/badge.svg" alt="Atlas CI"></a>
   <a href="https://hyfine.github.io/loop-transformer-atlas/?lang=zh"><img src="https://img.shields.io/badge/在线交互图谱-GitHub_Pages-0e7490" alt="在线交互图谱"></a>
-  <a href="https://hyfine.github.io/loop-transformer-atlas/?lang=zh#library/all/frontier"><img src="https://img.shields.io/badge/前沿增量-更新至_2026--12--14-d97706" alt="更新至 2026-12-14"></a>
+  <a href="https://hyfine.github.io/loop-transformer-atlas/?lang=zh#library/all/frontier"><img src="https://img.shields.io/badge/前沿增量-更新至_2026--12--22-d97706" alt="更新至 2026-12-22"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155" alt="MIT 许可"></a>
 </p>
 
@@ -57,24 +57,24 @@
 | 十分钟建立直觉 | [算例、技术史与四组受控实验](docs/guide.zh.md) |
 | 掌握全局 | [研究地图](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#map)：家族树、泳道和时间轨迹可切换，保留当前作品。「分类速查」解释每类看什么对照、为什么归到这里。 |
 | 看 11–12 月在解决什么问题 | [前沿技术方向](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#directions)：跨轮记忆、存量改造、少存/少搬 KV、自适应分配、组合推理极限，以及 700B 自正则化与深度安全。每个方向都给出已有证据和下一步验证实验。 |
-| 检索综述后新增论文与仓库 | [综述后前沿增量库](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#library/all/frontier)：按 `F01–F13` 技术族检索全部 22 条 11 月 26 日之后的新论文、综述、模型发布与已核验代码库。 |
+| 检索综述后新增论文与仓库 | [综述后前沿增量库](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#library/all/frontier)：按 `F01–F13` 技术族检索全部 42 条 11 月 26 日之后的新论文、综述、模型发布与已核验代码库。 |
 | 对照 §7.3 的模型原图 | [GLM-5.4](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#models/glm) · [SenseNova-Loop-9B](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#models/sense) · [Dory1.0-4B](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#models/dory) · [Ouro](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#models/ouro) · [MoLT](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#models/molt)。可放大原图，就地展开该模型的综述原文与图注，再核对实验条件。SenseNova 另附轮数扩展实验图。 |
 | 跟踪一次代表性计算流程 | [A · 共享层能做什么](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#lab/A) · [B · 训练循环模型](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#lab/B) · [C · 决定循环几轮](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#lab/C) · [D · 给已有模型加循环](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#lab/D) · [E · 降低循环推理开销](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#lab/E) · [F · 细化图、动作或世界状态](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#lab/F) |
 | 寻找论文、实现与权重 | [检索文献库](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#library) · [一手资料手册](docs/routes.zh.md) · [逐链接访问记录](data/visits.csv) |
 
-## 前沿手记 · 更新至 2026 年 12 月 14 日
+## 前沿手记 · 更新至 2026 年 12 月 22 日
 
-持续追踪 11 月 26 日图解综述定格快照之后的 **22 条综述后**新论文、独立综述、模型发布与已核验开源仓库。[**在网页论文库按技术族浏览全部 22 条增量 →**](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#library/all/frontier) · [结构化数据源（`data/updates.mjs`）](data/updates.mjs)
+持续追踪 11 月 26 日图解综述定格快照之后的 **42 条综述后**新论文、独立综述、模型发布与已核验开源仓库。[**在网页论文库按技术族浏览全部 42 条增量 →**](https://hyfine.github.io/loop-transformer-atlas/?lang=zh#library/all/frontier) · [结构化数据源（`data/updates.mjs`）](data/updates.mjs)
 
 | 公开日期 | 进展 | 为什么值得看 |
 |---|---|---|
-| 12 月 11 日 | [Refusal Beyond Training Depth（`arXiv:2612.18672v1`）](https://arxiv.org/abs/2612.18672v1) · [FlashLoop 开源代码](https://github.com/Superone77/FlashLoop) | 揭示超出训练深度后拒绝表征与拒绝行为的解离（`SafeLoop` 在 Ouro-1.4B 的 `6×` 深度恢复 `+29 pp` 有效拒绝率）；同日 `FlashLoop` 公开免训练惰性更新与 KV 残差量化代码。 |
-| 12 月 10 日 | [Depth Without Composition（`arXiv:2612.17704v1`）](https://arxiv.org/abs/2612.17704v1) · [LoopExit（`arXiv:2612.17080v1`）](https://arxiv.org/abs/2612.17080v1) | 在 Ouro/Huginn 52,827 条事实查询上证实：加轮仍从提示词重算而无法完成隐式两跳组合。系统侧 `LoopExit` 中段退出预填充，128K TTFT 提速 `1.92–1.98×` 并验证至 69B 循环 MoE。 |
-| 12 月 9 日 | [MixLoop（`arXiv:2612.15467v1`）](https://arxiv.org/abs/2612.15467v1) · [DMO（`arXiv:2612.14712v1`）](https://arxiv.org/abs/2612.14712v1) · [LoopDAS（`arXiv:2612.15005v1`）](https://arxiv.org/abs/2612.15005v1) | `MixLoop` 以分深度 LoRA + 轮级调度实现异构预算并发 `2.36×` 吞吐；`DMO` 直接优化深度退出有限混合 NLL；`LoopDAS` 以增量激活稀疏在 A100 实现 `1.23–1.46×` 提速。 |
-| 12 月 8 日 | [MiMiMo（`arXiv:2612.13385v1`）](https://arxiv.org/abs/2612.13385v1)（[中文](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.zh.md)／[EN](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.en.md)）· [Depth Is Not Enough（`arXiv:2612.12889v1`）](https://arxiv.org/abs/2612.12889v1) · [Frozen-KV 理论（`arXiv:2612.12433v1`）](https://arxiv.org/abs/2612.12433v1) | 小米首次 700B MoE 受控循环实验（`+0.74%` 参数追平 `+38%` 深度升级、验证 Loss `-11%`、Token `-11%–36%`）；同期两篇理论/诊断工作精确划定了操作数定位外推极限与冻结 KV 通信复杂度下界。 |
-| 12 月 1–4 日 | [Looped DeepSeek-V4.1（`v4.1`）](deep-dives/2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.zh.md) · [Looped CED（`arXiv:2611.13378`）](https://arxiv.org/abs/2611.13378) · [CED-Loop（`arXiv:2612.07005`）](https://arxiv.org/abs/2612.07005v1) | 非对称 CED 上的正交循环方案：552B 冻结底座 `31.5M` 适配器（`vLLM` CUDA Graph）、编码器 `Looped CED`（`T=8` 压降全局 KV `36.8×`）与 `CED-Loop` 解码权重压缩；另见 12 月 2 日 [浅层奖励微调外推](https://arxiv.org/abs/2612.03067v1) 与 [DLA](https://arxiv.org/abs/2612.02990v2)。 |
-| 11 月 26–29 日 | [TALA（`arXiv:2611.39694v2`）](https://arxiv.org/abs/2611.39694v2) · [LoopAhead（`arXiv:2611.40037v1`）](https://arxiv.org/abs/2611.40037v1) · [Looped-WAM（`arXiv:2611.36219v1`）](https://arxiv.org/abs/2611.36219v1) | `TALA` 全层全轮共享词嵌入基础潜向量（`12×` KV 压缩、1.2B/100B token 省 `46.7%` FLOPs）；`LoopAhead` 免训练前瞻自投机提速 `3.75–7.97×`；`Looped-WAM` 将自适应深度引入机器人世界动作模型。 |
-| 11 月 17–25 日 | [MoLT（`arXiv:2611.34923v1`）](https://arxiv.org/abs/2611.34923v1) · [GLM-5.4](https://z.ai/blog/glm-5.4) · [LoopRes v3](https://arxiv.org/abs/2611.31094v3) · [SenseNova-Loop-9B](https://github.com/OpenSenseNova/SenseNova-Loop) · [LoopCache](https://arxiv.org/abs/2611.24301v1) | 跨轮 KV 记忆（`MoLT`）、28 层门控继续训练（`GLM-5.4`）、可学习跨轮残差（`LoopRes v3`）、开放双流 mHC 解码器（`SenseNova-Loop-9B`）与轮换 KV 调度（`LoopCache`）。 |
+| 12 月 21 日 | [Post-Training Hybrid Loops（`arXiv:2612.35102v1`）](https://arxiv.org/abs/2612.35102v1) · [OmegaLoop（`arXiv:2612.35519v1`）](https://arxiv.org/abs/2612.35519v1) · [The Depth Tax（`arXiv:2612.35043v1`）](https://arxiv.org/abs/2612.35043v1) | 仅靠后训练在 9B/27B 混合 LLM 上训练门控双遍中段（固定 1,024 思考 token 提分 `+4.8/+4.7 pp`，27B 在 65K 达 `88.3%` 且思考 token 减半）；`OmegaLoop` 统一 CLR 恒等残差与并行/投机解码；`The Depth Tax` 跨 29 种语言审计早退公平性。 |
+| 12 月 19–20 日 | [Cover-Text Latent CoT（`arXiv:2612.32448v1`）](https://arxiv.org/abs/2612.32448v1) · [Spectral Overthinking（`arXiv:2612.33405v1`）](https://arxiv.org/abs/2612.33405v1) · [LoopSafeDPO（`arXiv:2612.32260v1`）](https://arxiv.org/abs/2612.32260v1) · [DISA（`arXiv:2612.32176v1`）](https://arxiv.org/abs/2612.32176v1) · [LoopLattice（`arXiv:2612.33353v1`）](https://arxiv.org/abs/2612.33353v1) · [Loop.xpu（`arXiv:2612.32117v1`）](https://arxiv.org/abs/2612.32117v1) | 末轮 KV + 首轮注入可在无关掩护文本下隐式完成 10–40 步算术（J-lens 恢复 `99–100%`）；谱锐化揭示过度思考的统计成因；`LoopSafeDPO` 与 `DISA` 揭示浅层（`d=1`）安全盲区与边际反转；`LoopLattice` 与 `Loop.xpu` 分别推进 H100 与移动端异构 SoC 解码。 |
+| 12 月 17–18 日 | [SelfLoop-RL（`arXiv:2612.28220v1`）](https://arxiv.org/abs/2612.28220v1)（[代码](https://github.com/shibing624/selfloop-rl)）· [Sharp Frontiers（`arXiv:2612.29078v1`）](https://arxiv.org/abs/2612.29078v1) · [Depth Is a Privacy Surface（`arXiv:2612.30129v2`）](https://arxiv.org/abs/2612.30129v2) | `SelfLoop-RL`（Ouro-1.4B/2.6B 与冻结 Qwen4-35B-A3B）拆解提分与省 token 的不同题集，并指出 4K 收益在 16K 可能反转；ICLR 2027 理论给出紧致 `O((JT)^(-1/d))` 参数-计算前沿与次序界；`LOOPTRACE` 揭示深度隐私/遗忘暴露面。 |
+| 12 月 15–16 日 | [SinkLoop（`arXiv:2612.26528v2`）](https://arxiv.org/abs/2612.26528v2)（[代码](https://github.com/Joey-Zhang04/SinkLoop)）· [LoopFlash（`arXiv:2612.26350v1`）](https://arxiv.org/abs/2612.26350v1) · [Do Loops Count as Reasoning Steps?（`arXiv:2612.25599v1`）](https://arxiv.org/abs/2612.25599v1) | `SinkLoop` 发现浅层预填充 KV 复用失败源于首位注意力汇塌缩 `21×`，在 Triton 核内对齐后削减 `63–68%` 前缀 KV/FLOPs（`4×` 8K 并发）；`LoopFlash` 贪心加速 `5.56–13.24×`；机理探针表明后轮主要强化首选 token（`42–68%`）而非改写（`3–22%`）。 |
+| 12 月 13–14 日 | [LoopServe（`arXiv:2612.20507v1`）](https://arxiv.org/abs/2612.20507v1) · [DeltaLoop（`arXiv:2612.22671v1`）](https://arxiv.org/abs/2612.22671v1) · [SAE Loop Repair（`arXiv:2612.21288v1`）](https://arxiv.org/abs/2612.21288v1) · [独立综述（`arXiv:2612.21644v4`）](https://arxiv.org/abs/2612.21644v4) | `LoopServe` 引入步级调度层（较 `loop-sglang` 提速 `2.0×`、较补丁 `vLLM` 提速 `2.7×`）；`DeltaLoop` 写入控制追平 `1.5×` 算力；单套 SAE 可覆盖全轮次且下一轮 MLP 会主动修复被擦除特征。 |
+| 12 月 8–11 日 | [MiMiMo（`arXiv:2612.13385v1`）](https://arxiv.org/abs/2612.13385v1)（[中文](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.zh.md)／[EN](deep-dives/2026-12-mimimo/MiMiMo-Deep-Dive.en.md)）· [SafeLoop v2（`arXiv:2612.18672v2`）](https://arxiv.org/abs/2612.18672v2) · [Depth Without Composition（`arXiv:2612.17704v1`）](https://arxiv.org/abs/2612.17704v1) · [LoopExit（`arXiv:2612.17080v1`）](https://arxiv.org/abs/2612.17080v1) · [MixLoop（`arXiv:2612.15467v1`）](https://arxiv.org/abs/2612.15467v1) | 小米首次 700B MoE 受控循环实验（`+0.74%` 参数追平 `+38%` 深度升级、验证 Loss `-11%`）；两跳组合鸿沟与超深度拒绝崩塌诊断；`LoopExit`（128K TTFT `1.92–1.98×`，验证至 69B MoE）与 `MixLoop`（异构预算 `2.36×` 吞吐）。 |
+| 11 月 26–12 月 7 日 | [Looped DeepSeek-V4.1（`v4.1`）](deep-dives/2026-12-looped-deepseek-v4.1/Looped-DeepSeek-V4.1-Deep-Dive.zh.md) · [Looped CED（`arXiv:2611.13378`）](https://arxiv.org/abs/2611.13378) · [TALA（`arXiv:2611.39694v2`）](https://arxiv.org/abs/2611.39694v2) · [LoopAhead（`arXiv:2611.40037v1`）](https://arxiv.org/abs/2611.40037v1) · [LoopViM（`arXiv:2612.11715v2`）](https://arxiv.org/abs/2612.11715v2) | 552B 非对称 CED 双路线（`31.5M` 适配器 vs `36.8×` 全局 KV 压降）、`TALA`（`12×` KV 压缩）、`LoopAhead`（`3.75–7.97×` 贪心加速）与 `LoopViM` 紧凑视觉工作记忆（3D 重建省 `4.7×` 算力）。 |
 
 **值得记住的一组对照：** [Huginn](https://arxiv.org/html/2502.05171v2) 对*同一个检查点*增加推理深度，从 4 轮到 32 轮，ARC-Easy 从 49.07 升至 69.91。[LoopCoder-v2](https://arxiv.org/html/2606.18023v1) 的一至三轮是*分别训练的配置*，SWE-bench Verified 为 43.0 → 64.4 → 27.6。两项研究改变的实验变量不同，不能据此推出通用最优轮数。
 
@@ -85,14 +85,18 @@
 | **SenseNova-Loop-9B** | 开放 9B 多模态循环解码器（`4+24×2+4`，双流 mHC）· `F03/F04` | [OpenSenseNova/SenseNova-Loop](https://github.com/OpenSenseNova/SenseNova-Loop) · [HF 权重](https://huggingface.co/sensenova/SenseNova-Loop-9B) |
 | **Dory1.0-4B** | 弹性深度 nGPT + 末轮历史 KV 保留 · `F08/F06` | [arXiv:2611.03998v1](https://arxiv.org/abs/2611.03998v1) · [HF BF16 权重](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16) |
 | **Ouro (LoopLM)** | 熵正则化自适应退出循环语言模型（1.4B / 2.6B）· `F06/F03` | [项目主页](https://ouro-llm.github.io/) · [HF 权重](https://huggingface.co/ByteDance/Ouro-2.6B) |
+| **SelfLoop-RL** | Ouro-1.4B/2.6B 与冻结 Qwen4-35B-A3B 长度奖励 RL · `F09/F07` | [shibing624/selfloop-rl](https://github.com/shibing624/selfloop-rl) · [HF 35B-A3B 适配器](https://huggingface.co/shibing624/SelfLoop-Qwen4-35B-A3B) |
+| **SinkLoop** | 保护注意力汇的浅层预填充 KV 复用（Triton 算子）· `F08` | [Joey-Zhang04/SinkLoop](https://github.com/Joey-Zhang04/SinkLoop) · [arXiv:2612.26528v2](https://arxiv.org/abs/2612.26528v2) |
 | **MoLT** | 跨轮 KV 记忆（`MoLT-KV` / `U-MoLT`）· `F08/F03` | [hustvl/MoLT](https://github.com/hustvl/MoLT) · [arXiv:2611.34923v1](https://arxiv.org/abs/2611.34923v1) |
 | **TALA** | Token 锚定潜在注意力（`12×` KV 压缩）· `F08` | [ddshif/TALA](https://github.com/ddshif/TALA) · [arXiv:2611.39694v2](https://arxiv.org/abs/2611.39694v2) |
 | **LoopAhead** | 免训练前瞻引导块波前自投机解码 · `F08` | [whucs21Mzy/loopahead](https://github.com/whucs21Mzy/loopahead) · [arXiv:2611.40037v1](https://arxiv.org/abs/2611.40037v1) |
 | **FlashLoop** | 免训练跨轮 token 稀疏惰性更新与 KV 残差量化 · `F08/F07` | [Superone77/FlashLoop](https://github.com/Superone77/FlashLoop) · [arXiv:2609.29812](https://arxiv.org/abs/2609.29812) |
+| **LoopViM** | 面向多视角 3D 重建的紧凑持久视觉工作记忆 · `F12/F08` | [Inception3D/LoopViM](https://github.com/Inception3D/LoopViM) · [arXiv:2612.11715v2](https://arxiv.org/abs/2612.11715v2) |
+| **Spectral Overthinking** | 循环谱锐化与统计过度思考理论及 Ouro-1.4B 探针 · `F02/F05` | [haonan-xiao/looped-overthinking](https://github.com/haonan-xiao/looped-overthinking) · [arXiv:2612.33405v1](https://arxiv.org/abs/2612.33405v1) |
 | **Looped DeepSeek-V4.1** | `31.5M` 冻结 552B 底座解码器适配器 + `vLLM` CUDA Graph 插件 · `F07/F08` | [jasontitus/mlx-stq-trainer](https://github.com/jasontitus/mlx-stq-trainer) · [评测套件](https://github.com/jasontitus/dsv41-loop-eval) · [HF 适配器](https://huggingface.co/sliderforthewin/Looped-DeepSeek-V4.1-Flash) |
 | **Huginn-0125** | 3.5B 循环深度预训练（`Prelude-Core-Coda`）· `F03` | [seal-rg/recurrent-pretraining](https://github.com/seal-rg/recurrent-pretraining) · [HF 权重](https://huggingface.co/tomg-group-umd/huginn-0125) |
 | **Mixture-of-Recursions** | Token 级递归深度路由（NeurIPS 2025）· `F06` | [raymin0223/mixture_of_recursions](https://github.com/raymin0223/mixture_of_recursions) · [arXiv:2507.10524](https://arxiv.org/abs/2507.10524) |
-| **RLT** | 并行因果编码器 + 逐 token 状态反馈解码器 · `F03/F02` | [yifanzhang-pro/recurrent-looped-tranformer](https://github.com/yifanzhang-pro/recurrent-looped-tranformer) · [arXiv:2610.07591v2](https://arxiv.org/abs/2610.07591v2) |
+| **Awesome-Looped-Transformers** | 独立综述 `arXiv:2611.35712v2` 官方配套 109 篇文献库 · `F01` | [ngocdaobao/Awesome-Looped-Transformers](https://github.com/ngocdaobao/Awesome-Looped-Transformers) · [arXiv:2611.35712v2](https://arxiv.org/abs/2611.35712v2) |
 
 ## 使用 AI Skill（`atlas-maintain`）自动日常更新与重构
 
@@ -124,7 +128,7 @@ ln -s "$PWD/.github/skills/atlas-maintain" ~/.copilot/skills/atlas-maintain
 
 ```sh
 # 1. 自动检索上次截止日之后的未收录 arXiv 论文与活跃 GitHub 仓库（自动去重）
-npm run discover -- --since 2026-12-08 --include-github
+npm run discover -- --since 2026-12-15 --include-github
 
 # 2. 一键重新编译双语案例手册、图解综述 HTML 与站内精读阅读器 JSON
 npm run build
@@ -138,4 +142,4 @@ npm run serve
 
 ## 收录边界与复用
 
-综述的主索引是定格于 `2026-11-26` 的 **376 篇、F01–F13 十三族**，配合持续更新至 `2026-12-14` 的 **22 条综述后**前沿增量（`data/updates.mjs`）。交互地图的 **44 条案例、A–F 六个阅读视角**用于对照机制；333 条种子索引用于检索，各集合存在重叠，不能相加。[归档差异与图源](survey/README.md) · [检索与失效链接](EVIDENCE.md) · [更新日志](CHANGELOG.md) · [贡献与本地运行](CONTRIBUTING.md) · [引用](CITATION.cff) · [许可](LICENSE)。
+综述的主索引是定格于 `2026-11-26` 的 **376 篇、F01–F13 十三族**，配合持续更新至 `2026-12-22` 的 **42 条综述后**前沿增量（`data/updates.mjs`）。交互地图的 **50 条案例、A–F 六个阅读视角**用于对照机制；333 条种子索引用于检索，各集合存在重叠，不能相加。[归档差异与图源](survey/README.md) · [检索与失效链接](EVIDENCE.md) · [更新日志](CHANGELOG.md) · [贡献与本地运行](CONTRIBUTING.md) · [引用](CITATION.cff) · [许可](LICENSE)。

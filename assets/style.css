@@ -84,4 +84,8 @@ main{min-height:70vh;padding:2.55rem 0 3rem}footer{border-top:1px solid var(--li
 .shelf-code{font-size:.84rem;color:var(--amber)}
 .shelf-summary{margin:.35rem 0 .2rem;font-size:.9rem;color:#d6e5e3}
 .shelf-limit{margin:0;font-size:.84rem;color:var(--dim)}
+.kind-pill{display:inline-block;font:.68rem/1.3 ui-monospace,monospace;letter-spacing:.06em;padding:.12rem .38rem;border-radius:.32rem;vertical-align:.1em;border:1px solid var(--line);background:#152c35;color:var(--mint)}
+.kind-repo{border-color:#d97706;color:var(--amber)}
+.kind-release{border-color:#38bdf8;color:#7dd3fc}
+.kind-survey{border-color:#a78bfa;color:#ddd6fe}
 @media(max-width:760px){.atlas-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}

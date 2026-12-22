@@ -95,6 +95,14 @@ UT 学习迭代规则，可编程计算机的存在性证明则把规则写入�
 
 **证据边界:** 刻画的是现有预训练配方（Ouro、Huginn）与合成微调的缺陷，并不证明在显式鼓励跨轮状态接力的新目标下仍无法学会两跳组合。
 
+### Cover-Text Latent CoT
+
+2026-12-19 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.32448v1)
+
+给 Dory-4B 采用首轮输入注入与末轮 KV 记忆后，模型可在无关英文掩护文本下求解 10–40 步顺序算术（44–45%，无文本 0%）且 J-lens 恢复 99–100% 中间值；同配方下逐轮 KV 无法学会。
+
+**证据边界:** 测的是显式训练压力下学会静默隐式推理的难易度，不能直接断言常规开源权重已自发隐藏思维链。
+
 ---
 
 <a id="route-b"></a>
@@ -195,6 +203,14 @@ Huginn 重复整块（ABAB），Loopie 连续重复每层（AABB）。非线性�
 首次 700B MoE 受控循环研究（708.9B HySparse2）：重复 Self-Decoder L2–L23 且仅绑定 384 路由专家（+0.74% 参数），三项 Agent 基准追平 +38% 深度升级，多轮重复数据验证 Loss 降 11%，生成 Token 少 11%–36%。
 
 **证据边界:** 相对 Vanilla 为等训练 Token 对比（69 vs 47 层次执行）；固定 T=2；未披露真实推理时延与首遍全局 KV 显存开销。
+
+### SelfLoop-RL
+
+2026-12-17 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.28220v1) · [github.com](https://github.com/shibing624/selfloop-rl) · [huggingface.co](https://huggingface.co/shibing624/SelfLoop-Qwen4-35B-A3B)
+
+在 Ouro-1.4B/2.6B 与冻结底座 Qwen4-35B-A3B 循环适配器上拆解长度奖励 RL：MATH-500 4K 预算中 110 题驱动 +18.64 pp 提分，另 390 题贡献 72% 节省 token。
+
+**证据边界:** 在 16K 长预算下 Ouro-2.6B 省 31.7% token 但反降 1.8 分，证明短预算提分未必能延续至大预算。
 
 ---
 
@@ -326,6 +342,14 @@ ACT 学停机概率，MoR 筛选 token，LoopFormer 接收外部预算。比较�
 
 **证据边界:** 全精度 64k 六组对照样本量仅 n=53，细微分数差异在统计噪声内；属于低成本社区改造，非等算力预训练。
 
+### Post-Training Hybrid Loops
+
+2026-12-21 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.35102v1)
+
+仅靠后训练在 9B/27B 混合架构 LLM 上训练门控双遍中段（冻结外层）：固定 1,024 思考 token 提分 +4.8/+4.7 pp；27B 在 65K 预算达 88.3%（原 86.0%）且思考 token 减半；9B 共享单份注意力 KV 保留 91% 收益。
+
+**证据边界:** 等思考 token 对比仍会为每 token 多花一遍中段 FLOPs，且验证限于混合底座的固定两遍配置。
+
 ---
 
 <a id="route-e"></a>
@@ -427,6 +451,22 @@ Token 锚定潜在注意力在所有物理层与循环轮次间共享一份由�
 
 **证据边界:** 将预填充算力与常驻 KV 压缩近半，但并未消除解码阶段逐 token 的 R 轮串行依赖。
 
+### LoopServe
+
+2026-12-13 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.20507v1)
+
+在 Token 层之下引入步级（Step Layer）调度、声明式循环规约与零拷贝 2D KV 翻译；将 GPU 活跃核占比提至 77–90%，同等延迟下请求承载率达 loop-sglang 的 2.0 倍、补丁版 vLLM 的 2.7 倍。
+
+**证据边界:** 吞吐收益聚焦于自适应或异构深度并发负载（朴素 token 级批处理存在 36–76% 气泡损失）。
+
+### SinkLoop
+
+2026-12-16 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.26528v2) · [github.com](https://github.com/Joey-Zhang04/SinkLoop)
+
+揭示朴素浅层预填充 KV 复用失效源于首位注意力汇（attention sink）塌缩 21 倍；固定前 4 token 全深度、Triton 核内零物化 pre-RoPE 对齐与 10% 惰性加深，削减 63–68% 前缀 KV 与预填充 FLOPs 并实现 4 倍 8K 并发。
+
+**证据边界:** 需对各检查点预校准每头缩放平移，且相对键漂移超 0.24–0.27 时复制兼容性将失效。
+
 ---
 
 <a id="route-f"></a>
@@ -479,3 +519,11 @@ Token 锚定潜在注意力在所有物理层与循环轮次间共享一份由�
 将共享权重的循环 Transformer 引入机器人世界动作模型（WAM）并支持推理期自适应深度；在 LIBERO-Plus、RoboTwin 2.0 与真机操作中，循环细化减少了完成任务所需的执行步数。
 
 **证据边界:** 自适应深度是用更高的单步内部计算换取更少的外层执行步，实测范围限于仿真与受控桌面操作。
+
+### LoopViM
+
+2026-12-07 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.11715v2) · [github.com](https://github.com/Inception3D/LoopViM)
+
+将稠密视觉特征与跨轮持久的紧凑工作记忆协同迭代；在多视角 3D 重建上以 4.7 倍更低算力追平全注意力循环基线 DVLT，并在 1,000 视角实现 3–12 倍实测提速。
+
+**证据边界:** 验证场景集中于多视角 3D 重建，记忆槽容量需在细粒度空间细节与二次注意力开销间权衡。

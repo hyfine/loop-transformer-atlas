@@ -5,8 +5,8 @@ authors:
   - name: "Loop Transformer Atlas contributors"
 repository-code: "https://github.com/hyfine/loop-transformer-atlas"
 url: "https://hyfine.github.io/loop-transformer-atlas/"
-date-released: 2026-12-14
-version: "2026.12.14"
+date-released: 2026-12-22
+version: "2026.12.22"
 keywords:
   - recurrent depth
   - looped transformers

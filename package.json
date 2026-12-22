@@ -1,6 +1,6 @@
 {
   "name": "loop-transformer-atlas",
-  "version": "2026.12.14",
+  "version": "2026.12.22",
   "private": true,
   "description": "A bilingual, evidence-grounded field guide and interactive research atlas for Looped / Recurrent-Depth Transformers.",
   "homepage": "https://hyfine.github.io/loop-transformer-atlas/",
