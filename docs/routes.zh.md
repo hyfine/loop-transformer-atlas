@@ -103,6 +103,14 @@ UT 学习迭代规则，可编程计算机的存在性证明则把规则写入�
 
 **证据边界:** 测的是显式训练压力下学会静默隐式推理的难易度，不能直接断言常规开源权重已自发隐藏思维链。
 
+### LoopedWSP
+
+2026-12-24 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.41432v1) · [github.com](https://github.com/mbzuai-oryx/LoopedWSP)
+
+由 LLM 直接将单步确定性算法写入 20K 权重循环 Transformer 块：Maze-Hard 达 100%（梯度下降即使 16 倍宽仍 0%），可外推至 10 万×10 万迷宫，九项算法基准均 100% 通过。
+
+**证据边界:** 属于已知确定性算法的权重空间编译构造，并非证明 SGD 能在自然文本上自动学出同类算法权重。
+
 ---
 
 <a id="route-b"></a>
@@ -211,6 +219,22 @@ Huginn 重复整块（ABAB），Loopie 连续重复每层（AABB）。非线性�
 在 Ouro-1.4B/2.6B 与冻结底座 Qwen4-35B-A3B 循环适配器上拆解长度奖励 RL：MATH-500 4K 预算中 110 题驱动 +18.64 pp 提分，另 390 题贡献 72% 节省 token。
 
 **证据边界:** 在 16K 长预算下 Ouro-2.6B 省 31.7% token 但反降 1.8 分，证明短预算提分未必能延续至大预算。
+
+### LoopTitan
+
+2026-11-25 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.34821v1) · [github.com](https://github.com/datamllab/LoopTitan)
+
+通过严格非循环 MoE 对照（开源 17 个检查点）证明等预算循环 MoE 预训练增益主要来自“少专家换深层”的网络形状与 AdamW 下的残差缩放效应；切换 Muon 后不循环的 LoopTitan-Base 即可追平最强循环配方。
+
+**证据边界:** 检验的是等预算预训练期参数重访本身，并不否定多轮重复数据后训练自正则化（MiMiMo）或推理期弹性深度。
+
+### Marlin
+
+2026-12-23 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.39723v1)
+
+免参数循环 KV 记忆经可微软解码将轮末隐状态投回输入嵌入流形并写入虚拟前缀 KV 槽位，使四款开源循环模型的未见零泄漏两跳准确率由 0.0% 跃升至 95.5–99.6%（H100 较 24-token CoT 快 6.3–7.0 倍）。
+
+**证据边界:** 需要短暂后适配微调，且作者明确列出了在 GSM8K、CRUXEval、低资源希腊语及未掩码维基替换上的边界。
 
 ---
 
@@ -467,6 +491,22 @@ Token 锚定潜在注意力在所有物理层与循环轮次间共享一份由�
 
 **证据边界:** 需对各检查点预校准每头缩放平移，且相对键漂移超 0.24–0.27 时复制兼容性将失效。
 
+### 2DSD
+
+2026-12-24 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.35772v2) · [github.com](https://github.com/SqueezeAILab/2DSD)
+
+沿 token 轴与循环深度轴做二维投机解码（早轮块草拟 + 重叠验证 + 末轮 KV 共享），严格保真输出分布，最高取得 9.0 倍贪心与 6.7 倍采样几何平均加速。
+
+**证据边界:** 叠加末轮 KV 共享时需按检查点做轻量适配以维持精度。
+
+### Good Readers, Poor Writers
+
+2026-12-24 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.41143v1) · [github.com](https://github.com/ElementQi/looped-kv)
+
+在冻结 Ouro 与 ARLoop 上分离 KV 读/写角色（半缓存策略 1133 读原缓存胜 4.4 分、自写反败 8.0 分），给出 vLLM 的 2R−3 精确前缀类及只读末轮复用 RTR-RO（预填充快 2.97 倍，12 轮显存 72→24 GiB）。
+
+**证据边界:** 8K 提示词前缀复用在 8-token 短回复将服务耗时减半，但在 256-token 长输出下收敛至 1.04 倍。
+
 ---
 
 <a id="route-f"></a>
@@ -527,3 +567,11 @@ Token 锚定潜在注意力在所有物理层与循环轮次间共享一份由�
 将稠密视觉特征与跨轮持久的紧凑工作记忆协同迭代；在多视角 3D 重建上以 4.7 倍更低算力追平全注意力循环基线 DVLT，并在 1,000 视角实现 3–12 倍实测提速。
 
 **证据边界:** 验证场景集中于多视角 3D 重建，记忆槽容量需在细粒度空间细节与二次注意力开销间权衡。
+
+### ACE Music v1 Flash
+
+2026-12-24 · Release · [arxiv.org](https://arxiv.org/abs/2612.40640v1) · [acemusic.ai](https://acemusic.ai/acemusic-v1-flash/)
+
+首个流式文生歌循环 Transformer：1.95B 参数复用 8 个中间层执行 32 层深度（支持 1/2/3 轮弹性深度），消费级显卡/M5 Max 约 7 秒开始流式出声。
+
+**证据边界:** 音质对照限于 WildSongBench 开源基线，流式延迟同时受流匹配声学渲染器影响。

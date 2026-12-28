@@ -103,6 +103,14 @@ Distilling Dory-4B with first-loop input injection and last-loop KV memory solve
 
 **Evidence boundary:** Measures ease of learning silent latent reasoning under explicit training pressure on synthetic arithmetic, not spontaneous covert computation in standard checkpoints.
 
+### LoopedWSP
+
+2026-12-24 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.41432v1) · [github.com](https://github.com/mbzuai-oryx/LoopedWSP)
+
+LLM writes a single deterministic algorithmic step directly into a 20K-weight looped Transformer block: solves 100% of Maze-Hard (vs 0% for gradient descent even at 16× width) and extrapolates to 100,000×100,000 mazes across nine benchmarks for $1–$37 each.
+
+**Evidence boundary:** Constructive weight-space compilation for known deterministic algorithms, not evidence that SGD discovers these weights on natural text.
+
 ---
 
 <a id="route-b"></a>
@@ -211,6 +219,22 @@ First controlled 700B MoE looping study (708.9B HySparse2): repeating self-decod
 Disentangles accuracy-gaining vs token-saving problems under length-rewarded RL on Ouro-1.4B/2.6B and frozen-backbone Qwen4-35B-A3B recurrence adapters: at 4K tokens on MATH-500, 110 problems drive +18.64 pp gain while 390 provide 72% of saved tokens.
 
 **Evidence boundary:** At 16K budget, Ouro-2.6B saves 31.7% tokens yet scores 1.8 points lower—showing short-budget accuracy gains do not automatically survive larger budgets.
+
+### LoopTitan
+
+2026-11-25 · arXiv · [arxiv.org](https://arxiv.org/abs/2611.34821v1) · [github.com](https://github.com/datamllab/LoopTitan)
+
+Matched-budget non-revisit MoE controls (17 open checkpoints) show looped MoE pretraining gains come mainly from trading experts for depth and residual scaling under AdamW; under Muon, non-looped LoopTitan-Base matches the strongest looped recipe without parameter revisit.
+
+**Evidence boundary:** Isolates matched-budget pretraining revisit; does not contradict multi-epoch post-training regularization (MiMiMo) or inference-time elastic depth.
+
+### Marlin
+
+2026-12-23 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.39723v1)
+
+Parameter-free recurrent KV memory projects loop-exit hidden states onto the input embedding manifold via differentiable soft decoding and writes them into virtual prefix KV slots, raising unseen zero-leakage two-hop accuracy from 0.0% to 95.5–99.6% across four open looped LMs (6.3–7.0× faster than 24-token CoT on H100).
+
+**Evidence boundary:** Needs brief post-hoc fine-tuning and documents remaining boundaries on GSM8K, CRUXEval, low-data Greek, and unmasked Wikipedia swaps.
 
 ---
 
@@ -467,6 +491,22 @@ Diagnoses naive shallow-prefill KV reuse as a 21× attention-sink collapse; pins
 
 **Evidence boundary:** Requires per-checkpoint scale-shift calibration and hits a copy-compatibility ceiling around 0.24–0.27 relative key drift.
 
+### 2DSD
+
+2026-12-24 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.35772v2) · [github.com](https://github.com/SqueezeAILab/2DSD)
+
+Exploits both token and recurrent-depth axes via early-loop block drafting, overlapped verification, and last-loop KV sharing, achieving up to 9.0× greedy and 6.7× sampling geomean speedups while preserving exact output distributions.
+
+**Evidence boundary:** Last-loop KV sharing can require lightweight model adaptation to maintain exact quality across checkpoints.
+
+### Good Readers, Poor Writers
+
+2026-12-24 · arXiv · [arxiv.org](https://arxiv.org/abs/2612.41143v1) · [github.com](https://github.com/ElementQi/looped-kv)
+
+Decouples KV reading vs writing on frozen Ouro and ARLoop (showing half-KV policy 1133 wins +4.4 pts reading Ouro’s cache yet loses −8.0 pts building its own), derives 2R−3 exact vLLM prefix classes, and introduces read-only terminal reuse (2.97× faster prefill; 72→24 GiB at 12 passes).
+
+**Evidence boundary:** Prefix-class speedups on 8K prompts halve latency for 8-token replies but drop to 1.04× at 256 output tokens where decoding dominates.
+
 ---
 
 <a id="route-f"></a>
@@ -527,3 +567,11 @@ Applies a weight-shared looped Transformer to robotic World Action Modeling with
 Couples dense visual features with a compact persistent working memory updated across recurrent passes; matches full-attention 3D reconstruction (DVLT) with 4.7× less compute and 3–12× speedups at 1,000 views.
 
 **Evidence boundary:** Validated on multi-view 3D reconstruction; memory-slot capacity trades off fine-grained spatial detail against quadratic attention cost.
+
+### ACE Music v1 Flash
+
+2026-12-24 · Release · [arxiv.org](https://arxiv.org/abs/2612.40640v1) · [acemusic.ai](https://acemusic.ai/acemusic-v1-flash/)
+
+First looped Transformer for streaming text-to-song generation: 1.95B parameters reuse 8 middle layers to execute 32 layers per token across elastic 1/2/3 loops, streaming audio in ~7s on consumer GPUs (RTX 3080 Ti / M5 Max).
+
+**Evidence boundary:** Benchmarked on WildSongBench against open song baselines; audio streaming latency also depends on its windowed flow-matching renderer.

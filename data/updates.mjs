@@ -2,9 +2,223 @@
 // added after the pinned 2026-11-26 illustrated survey archive (376 papers).
 // Maintained incrementally via .github/skills/atlas-maintain/SKILL.md and validated by scripts/check.mjs.
 
-export const frontierCutoff = '2026-12-22';
+export const frontierCutoff = '2026-12-28';
 
 export const frontierUpdates = [
+  {
+    id: 'looped-wsp-2612',
+    date: '2026-12-24',
+    kind: 'paper',
+    name: 'Looped Weight-Space Programming (LoopedWSP)',
+    title: 'Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning',
+    paperId: 'arXiv:2612.41432v1',
+    url: 'https://arxiv.org/abs/2612.41432v1',
+    codeUrl: 'https://github.com/mbzuai-oryx/LoopedWSP',
+    families: ['F02', 'F11'],
+    route: 'A',
+    summary: [
+      'Has an LLM compile a single deterministic algorithmic step directly into the weights of a 20K-parameter looped Transformer block: solves 100% of Maze-Hard (vs 0% for gradient descent even at 16× width), generalizes up to 100,000×100,000 mazes, and reaches 100% across eight additional algorithmic benchmarks for $1–$37 in tokens each.',
+      '让大模型把单步确定性算法直接编译进 20K 参数循环 Transformer 块权重：Maze-Hard 达 100%（同架构梯度下降即使加宽 16 倍仍为 0%），可外推至 10 万×10 万迷宫，并在另 8 项算法基准全达 100%（单任务仅需 $1–$37 词元成本）。'
+    ],
+    limit: [
+      'Applies to exact programmatic algorithms with known step specifications rather than open-domain natural language learning via SGD.',
+      '面向步骤规则明确的程序化算法，提供优化与可解释性测试基准，不能直接替代梯度下降学习开放域自然语言。'
+    ]
+  },
+  {
+    id: 'good-readers-kv-2612',
+    date: '2026-12-24',
+    kind: 'paper',
+    name: 'Good Readers Can Be Poor Writers (Looped-KV)',
+    title: 'Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models',
+    paperId: 'arXiv:2612.41143v1',
+    url: 'https://arxiv.org/abs/2612.41143v1',
+    codeUrl: 'https://github.com/ElementQi/looped-kv',
+    families: ['F08'],
+    route: 'E',
+    summary: [
+      'Separates KV reading from KV writing in frozen Ouro and ARLoop (half-KV policy 1133 beats 1222 by +4.4 pts on Ouro’s cache yet trails by −8.0 pts when writing its own), proves 2R−3 exact prefix classes in vLLM, and introduces read-only terminal reuse (RTR-RO: 2.97× faster prefill; 72→24 GiB at 12 passes).',
+      '首次在冻结 Ouro 与 ARLoop 上剥离 KV 读策略与写策略（半缓存策略 1133 读原缓存领先 1222 达 +4.4 分，自建缓存反落后 8.0 分），推导 vLLM 中 2R−3 个精确前缀等价类，并提出只读末轮复用 RTR-RO（预填充提速 2.97×，12 轮显存 72→24 GiB）。'
+    ],
+    limit: [
+      'vLLM 8K serving latency halves on short 8-token replies but narrows to 1.04× at 256 output tokens where decode dominates.',
+      'vLLM 8K 服务耗时在 8-token 短回复上减半，但在 256-token 长回复下收敛至 1.04×（瓶颈转回解码）。'
+    ]
+  },
+  {
+    id: 'ace-music-flash-2612',
+    date: '2026-12-24',
+    kind: 'release',
+    name: 'ACE Music v1 Flash',
+    title: 'ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation',
+    paperId: 'arXiv:2612.40640v1',
+    url: 'https://arxiv.org/abs/2612.40640v1',
+    codeUrl: 'https://acemusic.ai/acemusic-v1-flash/',
+    families: ['F12', 'F06'],
+    route: 'F',
+    summary: [
+      'First looped Transformer for streaming text-to-song generation: a 1.95B model reuses 8 middle layers to execute 32 layers per token (with elastic 1/2/3-loop inference) paired with windowed flow-matching audio rendering, beating open baselines on WildSongBench and streaming in ~7s on an RTX 3080 Ti or M5 Max.',
+      '首个用于流式文生歌的循环 Transformer：仅 1.95B 参数通过复用 8 个中间层实现每 token 32 层深度（支持 1/2/3 轮弹性推理），搭配流匹配音频解码，在 WildSongBench 击败最强开源基线并在 RTX 3080 Ti / M5 Max 上约 7 秒首播。'
+    ],
+    limit: [
+      'Song-quality comparisons rely on WildSongBench against open baselines; end-to-end streaming latency also depends on the flow-matching renderer and speculative drafter.',
+      '音质评测基于 WildSongBench 对比开源基线，端到端首播延迟同时依赖流匹配解码器与投机草拟器。'
+    ]
+  },
+  {
+    id: '2dsd-2612',
+    date: '2026-12-24',
+    kind: 'paper',
+    name: '2DSD (Two-Dimensional Speculative Decoding)',
+    title: '2DSD: Two-Dimensional Speculative Decoding for Looped Language Models',
+    paperId: 'arXiv:2612.35772v2',
+    url: 'https://arxiv.org/abs/2612.35772v2',
+    codeUrl: 'https://github.com/SqueezeAILab/2DSD',
+    families: ['F08'],
+    route: 'E',
+    summary: [
+      'Jointly speculates along both token and recurrent-depth axes using early-loop block drafting, overlapped loop verification, and last-loop KV sharing—preserving exact greedy outputs and sampling distributions while reaching up to 9.0× greedy and 6.7× sampling geomean speedups across loop counts and long contexts.',
+      '同时沿 token 轴与循环深度轴做二维投机解码（早轮块草拟 + 重叠循环验证 + 末轮 KV 共享），严格保持贪心输出与采样分布一致，最高取得 9.0× 贪心与 6.7× 采样几何平均加速。'
+    ],
+    limit: [
+      'Integrating last-loop KV cache sharing requires lightweight model adaptation when needed to preserve original quality.',
+      '叠加末轮 KV 共享时需视模型情况做轻量微调以保持原分布质量。'
+    ]
+  },
+  {
+    id: 'marlin-2612',
+    date: '2026-12-23',
+    kind: 'paper',
+    name: 'Marlin (Recurrent KV Memory)',
+    title: 'Marlin: Recurrent KV Memory for Looped Language Models',
+    paperId: 'arXiv:2612.39723v1',
+    url: 'https://arxiv.org/abs/2612.39723v1',
+    families: ['F03', 'F08', 'F10'],
+    route: 'B',
+    summary: [
+      'Resolves the zero-leakage two-hop failure of pretrained looped LMs via parameter-free manifold projection (differentiable soft decoding) into virtual prefix KV slots: brief fine-tuning raises unseen two-hop accuracy from 0.0% to 95.5–99.6% across four open models (83.0% on unseen Wikipedia relations) and runs 6.3–7.0× faster than 24-token CoT on H100.',
+      '针对预训练循环模型零泄漏两跳推理 0% 的瓶颈，提出免参数流形投影（可微软解码）写入虚拟前缀 KV 槽位：轻量微调即在四款开源循环模型上将未见两跳准确率从 0.0% 拉升至 95.5–99.6%（未见维基关系达 83.0%），H100 推理较 24-token CoT 快 6.3–7.0 倍。'
+    ],
+    limit: [
+      'Requires brief post-hoc fine-tuning; authors explicitly document remaining limits on GSM8K, CRUXEval, low-data Greek, and unmasked Wikipedia swaps.',
+      '仍需短暂后适配微调；作者明确记录了在 GSM8K、CRUXEval、低资源希腊语及未掩码维基替换上的局限。'
+    ]
+  },
+  {
+    id: 'polyphase-2612',
+    date: '2026-12-23',
+    kind: 'paper',
+    name: 'Polyphase Looped Language Models',
+    title: 'Polyphase Looped Language Models',
+    paperId: 'arXiv:2612.39608v1',
+    url: 'https://arxiv.org/abs/2612.39608v1',
+    families: ['F03', 'F05'],
+    route: 'B',
+    summary: [
+      'Replaces point-estimate loop convergence with K parallel phase-embedded neighborhood states computed in one forward pass and trained via mixture NLL: outperforms Parcae across 140M–1.3B on validation loss, LAMBADA, CORE, ARC/HellaSwag/PIQA/BBH, and post-trained GSM8K/MATH-500 with stable training and faster decoding.',
+      '用正弦相位嵌入在单次前向中并行计算 K 个邻域潜状态并优化平均分布负对数似然，替代传统单点收敛；140M–1.3B 全面超越同预算 Parcae，无需额外稳训技巧且生成更快。'
+    ],
+    limit: [
+      'Validated from 140M to 1.3B parameters; computing K parallel phase states increases per-step activation width.',
+      '验证规模为 140M–1.3B，并行维护 K 个相位状态会增加单步激活宽度开销。'
+    ]
+  },
+  {
+    id: 'reversal-blocking-2612',
+    date: '2026-12-23',
+    kind: 'paper',
+    name: 'Reversal Blocking (CoT Lower Bounds)',
+    title: 'Reversal Blocking: Which Steps Must Stay in a Transformer’s Chain of Thought?',
+    paperId: 'arXiv:2612.38583v1',
+    url: 'https://arxiv.org/abs/2612.38583v1',
+    codeUrl: 'https://github.com/smart-pigsy/reversal-blocking-cot',
+    families: ['F10', 'F02'],
+    route: 'A',
+    summary: [
+      'Across 31 Transformers (13 families), swapping operation order (lookup vs modular addition) collapses non-CoT accuracy (76.5%→16.0% in looped models) because arithmetic fails to enter a reusable cross-pass state; invoking the arithmetic module early restores zero-token composition and defines structural lower bounds on CoT monitorability.',
+      '跨 13 家族 31 款模型揭示“逆序阻塞”：仅交换查表与模加顺序即令循环模型无 CoT 准确率由 76.5% 跌至 16.0%，根源在于算术结果未进入可跨轮复用状态；由此给出思维链必须落纸的步骤下界并开源代码与适配器。'
+    ],
+    limit: [
+      'Controlled synthetic multi-step compositions isolate exact arithmetic vs lookup bottlenecks rather than free-form prose reasoning.',
+      '采用受控合成多步任务精确剥离算术与查表瓶颈，不等同于开放自然语言任务的全部推理步骤。'
+    ]
+  },
+  {
+    id: 'loopslice-cim-2612',
+    date: '2026-12-23',
+    kind: 'paper',
+    name: 'LoopSlice-CIM (Edge Compute-in-Memory)',
+    title: 'LoopSlice-CIM: Cross-Loop Incremental Compute-in-Memory for Looped LLMs',
+    paperId: 'arXiv:2612.38614v1',
+    url: 'https://arxiv.org/abs/2612.38614v1',
+    families: ['F08'],
+    route: 'E',
+    summary: [
+      'Streamed digital SRAM-CIM hardware architecture exploiting cross-loop state convergence via column activation deltas and 4-bit low-bit reuse: cuts 32-loop Huginn-3.5B decode latency by 40.1% (request latency −35.7%) and Nangate45 synthesis area by 43.7%, falling back to bit-exact column slicing on shallow-loop models.',
+      '面向端侧流式数字存算一体芯片的跨轮增量硬件架构，结合列激活增量与 4-bit 低位复用：32 轮 Huginn-3.5B 解码延迟降 40.1%、Nangate45 综合面积降 43.7%，浅层循环自动回退至比特精确切片。'
+    ],
+    limit: [
+      'Evaluated via ASIC synthesis (Nangate45 @ 200 MHz) and cycle-level hardware modeling rather than taped-out silicon.',
+      '基于 Nangate45 综合与硬件仿真评估，尚未流片实测。'
+    ]
+  },
+  {
+    id: 'rank1-placement-2612',
+    date: '2026-12-23',
+    kind: 'paper',
+    name: 'Between-Loop vs Readout Rank-1 Updates',
+    title: 'Where to Place a Rank-One Update in a Frozen Looped Language Model',
+    paperId: 'arXiv:2612.39444v1',
+    url: 'https://arxiv.org/abs/2612.39444v1',
+    families: ['F07', 'F10'],
+    route: 'D',
+    summary: [
+      'Fits identical 4,096-parameter rank-one maps on frozen 2-loop Ouro-1.4B across 1,000 sealed addition problems: placing the update between loops reaches 90.33% exact match vs 81.73% before readout (+8.60 pp, 95% CI 6.47–10.77) and 81.40% unmodified.',
+      '在冻结两轮 Ouro-1.4B 上做严格对照实验（均仅 4,096 参数秩一映射）：置于两轮之间的精确匹配达 90.33%，显著领先置于读出前的 81.73%（+8.60 pp）与无微调基线 81.40%。'
+    ],
+    limit: [
+      'Evaluated under teacher-forced exact match on a single 1,000-problem addition benchmark; between-loop training takes 1.6× longer due to backprop through pass 2.',
+      '仅在 1,000 道加法题的教师强制精确匹配上评测，且轮间放置因需反向传播穿过第二轮而训练耗时多约 1.6×。'
+    ]
+  },
+  {
+    id: 'loop-self-assess-2612',
+    date: '2026-12-22',
+    kind: 'paper',
+    name: 'Looping Improves LLM Self-Assessment',
+    title: 'Looping Can Improve LLM Self-Assessment',
+    paperId: 'arXiv:2612.36998v1',
+    url: 'https://arxiv.org/abs/2612.36998v1',
+    families: ['F10', 'F06'],
+    route: 'A',
+    summary: [
+      'Across six knowledge and reasoning benchmarks, extra recurrent depth improves accuracy and selectively lowers confidence on incorrect answers (improving calibration and discrimination), whereas longer explicit CoT inflates confidence on both correct and incorrect responses.',
+      '跨六项知识与推理基准系统比较循环深度与显式思维链对自我评估的影响：增加循环深度在提准的同时主要压低错误回答的置信度、显著改善校准，而拉长显式 CoT 会同时推高对错回答的盲目自信。'
+    ],
+    limit: [
+      'Work-in-progress preprint; looped LLMs still exhibit residual overconfidence, especially after committing to an answer.',
+      '尚为进行中预印本，且循环模型在给出答案后仍存在残余过度自信。'
+    ]
+  },
+  {
+    id: 'edge-gpu-ssd-2612',
+    date: '2026-12-21',
+    kind: 'paper',
+    name: 'Energy-Efficient Edge GPU Looped SSD',
+    title: 'Enabling DRAM- and Energy-Efficient Pipelined Self-Speculative Decoding of Looped Transformers on an Edge GPU',
+    paperId: 'arXiv:2612.34918v1',
+    url: 'https://arxiv.org/abs/2612.34918v1',
+    families: ['F08'],
+    route: 'E',
+    summary: [
+      'Combines single shared-KV fine-tuning, low-bit early-loop KV with early exit, unified KV subset fetching, and an energy-aware speculation controller: cuts energy/token 2.0–3.5× and DRAM 2.4–3.1× vs LoopCache on Jetson AGX Thor at 32K context with only 0.1–1.3% mean accuracy drop.',
+      '组合单份共享 KV 微调、早期低比特 KV + 早退、全轮统一 KV 子集预取与能耗感知投机控制器：在 Jetson AGX Thor 32K 上下文下较 LoopCache 降单 token 能耗 2.0–3.5×、降 DRAM 占存 2.4–3.1×（均分仅降 0.1–1.3%）。'
+    ],
+    limit: [
+      'Requires fine-tuning existing looped checkpoints to share a single KV cache and accepts a 0.1–1.3% accuracy trade-off vs BF16.',
+      '需对存量循环模型做单缓存微调，并伴随 0.1–1.3% 的均值精度折损。'
+    ]
+  },
   {
     id: 'omegaloop-2612',
     date: '2026-12-21',
@@ -291,6 +505,44 @@ export const frontierUpdates = [
     limit: [
       'Evaluated on current open-weight pretrained checkpoints; reflects today’s training recipes rather than an inherent upper bound on latent reasoning.',
       '结论基于现有开源预训练权重，反映当前训练范式而非隐式循环推理的理论上限。'
+    ]
+  },
+  {
+    id: 'helixloop-2612',
+    date: '2026-12-15',
+    kind: 'paper',
+    name: 'HelixLoop',
+    title: 'HelixLoop: Scaling Looped Transformers with Loop Transition Blocks',
+    paperId: 'arXiv:2612.24497v1',
+    url: 'https://arxiv.org/abs/2612.24497v1',
+    families: ['F03', 'F05'],
+    route: 'B',
+    summary: [
+      'Adds lightweight Loop Transition Blocks at pass exits alongside Attention Residuals to form a read-write dual stream: at 370M, its 36-layer local variant nearly matches 48-layer ARLoop-SW validation loss while cutting FLOPs 22.6%, KV cache 25%, and decode latency 14.4%, keeping 100% 2k Passkey recall.',
+      '在每轮出口加入轻量循环过渡块并与 Attention Residuals 构成读写双流：370M 下 36 层局部变体以省 22.6% FLOPs、25% KV 与 14.4% 解码延迟追平 48 层 ARLoop-SW，且保持 100% 2k Passkey 召回。'
+    ],
+    limit: [
+      'Pretraining ablations are up to 370M parameters; core-depth vs recurrent-boundary trade-off must be re-tuned for larger cores.',
+      '预训练消融止于 370M 规模，更大共享核下的局部/循环边界选型需重新校准。'
+    ]
+  },
+  {
+    id: 'looped-diffusion-carry-2612',
+    date: '2026-12-15',
+    kind: 'paper',
+    name: 'Don’t Restart the Loop (Looped Diffusion LMs)',
+    title: 'Don’t Restart the Loop: Carrying State in Looped Diffusion Language Models',
+    paperId: 'arXiv:2612.24815v1',
+    url: 'https://arxiv.org/abs/2612.24815v1',
+    families: ['F03', 'F13'],
+    route: 'B',
+    summary: [
+      'Studies 1.3B looped masked-diffusion LMs and couples horizontal carries (passing masked hidden states across denoising steps) with vertical carries (resuming inner loops from the previous step’s end state), achieving the best unconditional and GSM8K quality at lower cost per denoising step.',
+      '在最高 1.3B 参数循环掩码扩散语言模型上联合水平状态延续（跨去噪步）与垂直状态延续（延续上步内循环终态），以更低单步成本取得最优无条件生成与 GSM8K 表现。'
+    ],
+    limit: [
+      'Specific to doubly-iterative masked diffusion LMs; autoregressive models do not share the outer denoising-step axis.',
+      '专用于具备“去噪步×内循环”双重迭代的掩码扩散语言模型，不直接适用于纯自回归解码。'
     ]
   },
   {
@@ -753,6 +1005,65 @@ export const frontierUpdates = [
     limit: [
       'Independent external survey; its taxonomy and counts are kept separate from this Atlas’s 376-paper F01–F13 workbook.',
       '属于独立外部综述，其分类与论文计数不与本图谱 376 篇 F01–F13 主库混并。'
+    ]
+  },
+  {
+    id: 'looptitan-2611',
+    date: '2026-11-25',
+    kind: 'paper',
+    name: 'LoopTitan (Critical Looped MoE Control)',
+    title: 'LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?',
+    paperId: 'arXiv:2611.34821v1',
+    url: 'https://arxiv.org/abs/2611.34821v1',
+    codeUrl: 'https://github.com/datamllab/LoopTitan',
+    families: ['F04', 'F05'],
+    route: 'B',
+    summary: [
+      'Decomposes matched-budget looped MoE gains with non-revisit controls (releasing 17 pretrained models): finds most gains come from network shape (more layers, fewer experts each) and residual-scale effective LR under AdamW that vanishes under Muon—where deeper standard LoopTitan-Base matches the strongest looped recipe without revisit.',
+      '通过严格非循环对照组拆解等预算循环 MoE 收益（开源 17 个预训练模型）：指出大部分增益来自网络纵深形状（多层少专家）及 AdamW 下残差缩放带来的隐式学习率效应，在 Muon 优化器下不循环的深层 LoopTitan-Base 即可追平最强循环配方。'
+    ],
+    limit: [
+      'Phase-1 matched-budget pretraining study; does not invalidate post-training regularization under multi-epoch data repetition (e.g., MiMiMo) or inference-time elastic depth.',
+      '属于一期等预算预训练对照研究，不否定多轮重复数据后训练自正则化（如 MiMiMo）或推理期弹性深度的价值。'
+    ]
+  },
+  {
+    id: 'concertina-2611',
+    date: '2026-11-13',
+    kind: 'paper',
+    name: 'Concertina (Folding LMs into Themselves)',
+    title: 'Folding Language Models into Themselves',
+    paperId: 'arXiv:2611.18113v1',
+    url: 'https://arxiv.org/abs/2611.18113v1',
+    codeUrl: 'https://github.com/myboker/concertina',
+    families: ['F07', 'F03'],
+    route: 'D',
+    summary: [
+      'Folds every group of N adjacent teacher layers into one shared block executed N times with per-token gated LoRA corrections initialized from the original layers: folding Qwen3-4B into a 2.27B student over 22B tokens retains ~90% commonsense/math and 84% average across eight benchmarks.',
+      '将每组 N 个相邻教师层折叠为执行 N 次的共享块，并附加由原层初始化的逐 token 门控 LoRA 修正：将 Qwen3-4B 折成 2.27B 学生仅用 22B token 蒸馏即保留约 90% 常识/数学能力与八项基准 84% 均分。'
+    ],
+    limit: [
+      'Compresses stored parameters (4B→2.27B) while keeping executed layer count unchanged, so decode FLOPs remain equal to the teacher.',
+      '压缩了权重存储量（4B→2.27B）但执行层数不变，推理 FLOPs 与原教师模型持平。'
+    ]
+  },
+  {
+    id: 'loopduet-2611',
+    date: '2026-11-04',
+    kind: 'paper',
+    name: 'LoopDuet (Phase-Dependent Serving)',
+    title: 'Not All Loops Cost the Same: Phase-Dependent Depth for Serving Looped Transformers',
+    paperId: 'arXiv:2611.07211v1',
+    url: 'https://arxiv.org/abs/2611.07211v1',
+    families: ['F08', 'F06'],
+    route: 'E',
+    summary: [
+      'Training-free vLLM serving engine decoupling prefill and decode loop budgets with a queue-age adaptive prefill controller: on HotpotQA (A100-80GB), Huginn gains +19% throughput at matched accuracy or +6.04 EM at 97% throughput over uniform depth 8.',
+      '免训练 vLLM 服务引擎，解耦预填充与解码循环预算并引入队列龄自适应预填充控制：在 A100 HotpotQA 上使 Huginn 在等精度下吞吐提升 19%，或以 97% 吞吐较均匀 8 轮多得 +6.04 EM。'
+    ],
+    limit: [
+      'Evaluated on HotpotQA and OLMo arrival traces with Huginn; relies on checkpoints trained to tolerate variable depth across phases.',
+      '评测限于 Huginn 与 HotpotQA/OLMo 请求流，前提是模型权重本身容忍预填充与解码采用不同深度。'
     ]
   },
   {

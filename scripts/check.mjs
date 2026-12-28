@@ -113,6 +113,12 @@ for(const d of deepDives){
 }
 assert.match(frontierCutoff,/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,'Invalid frontierCutoff');
 unique(frontierUpdates.map(u=>u.id));
+unique(frontierUpdates.map(u=>u.url.replace(/\/$/,'').toLowerCase()));
+const pkg=JSON.parse(read('package.json'));
+const expectedVersion=frontierCutoff.replaceAll('-','.');
+assert.equal(pkg.version,expectedVersion,'package.json version must match frontierCutoff');
+assert(read('CITATION.cff').includes(`date-released: ${frontierCutoff}`),'CITATION.cff date-released must match frontierCutoff');
+assert(read('CITATION.cff').includes(`version: "${expectedVersion}"`),'CITATION.cff version must match frontierCutoff');
 const validKinds=new Set(['paper','release','survey','repo']);
 for(const u of frontierUpdates){
   assert.match(u.date,/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,`Invalid update date: ${u.id}`);

@@ -15,7 +15,7 @@ const caseName = id=>id==='molt'?'MoLT':byId[id].name;
 const main = document.querySelector('main');
 let zh = new URL(location.href).searchParams.get('lang') === 'zh';
 let tab, mapView='tree', selected='huginn', labFamily='B', model='glm', diveId='', step=0, timer, rounds=2;
-let archive, archiveError, loading, shelfPage = 0, query = '', shelfScope = 'survey', treeFit = false;
+let archive, archiveError, loading, shelfPage = 0, query = '', shelfScope = 'survey', shelfKind = '', treeFit = false;
 let section='digest', plate=0, reader, corpus, surveyLoading=false, surveyError='', shelfFamily='';
 let diveReader, diveLoading=false, diveError='';
 const original='survey/Loop_Transformer_Survey_zh_illustrated.md', workbook='survey/Loop_Transformer_Landscape.xlsx';
@@ -72,7 +72,7 @@ function storyPaths(){
 }
 
 function overview(){
-  const tags = ['hybrid-postloop','sinkloop','loopserve','selfloop-rl','cover-text','mimimo','loopexit','loopvim'];
+  const tags = ['marlin','good-readers-kv','2dsd','looptitan','looped-wsp','ace-music-flash','hybrid-postloop','mimimo'];
   const stats = [
     ['376', tr('Archived survey papers','图解综述归档论文'), '#survey/digest'],
     [String(frontierUpdates.length), tr(`Post-survey updates (${frontierCutoff})`,`综述后前沿增量（${frontierCutoff}）`), '#library/all/frontier'],
@@ -360,7 +360,7 @@ function filterRows(){
   const key=query.trim().toLowerCase();
   const cards=dates.map(w=>({title:w.name,meta:`${w.date} · ${w.venue} · ${t(families[w.family].title)}`,url:`#tree/${w.family}/${w.id}`,text:[...w.finding,...w.limit].join(' ')}));
   const frontier=[...frontierUpdates]
-    .filter(u=>!shelfFamily||u.families.includes(shelfFamily))
+    .filter(u=>(!shelfFamily||u.families.includes(shelfFamily))&&(!shelfKind||u.kind===shelfKind))
     .sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id))
     .map(u=>({
       title:`${u.name} — ${u.title}`,
@@ -395,8 +395,8 @@ function library(){
   if(bookScope)void loadSurvey();else if(shelfScope==='seed')void loadArchive();
   return heading('§11',tr('Paper library','论文库'),tr(`Browse the pinned 376-paper workbook by F family, switch to the ${frontierUpdates.length} post-survey updates (through ${frontierCutoff}), or explore ${works.length} curated case notes and the 333-entry discovery seed. Collections overlap and must not be added together.`,`按工作簿主族浏览定格的 376 篇综述主库，或切换到更新至 ${frontierCutoff} 的 ${frontierUpdates.length} 条综述后前沿增量、${works.length} 条精读案例与 333 条种子索引。各集合存在重叠，不能直接相加。`))+sourceLinks()+
   `<div class="links"><a href="${repo}EVIDENCE.md">${tr('Search & audit method','检索与审阅方法')}</a><a href="data/visits.csv">${tr('Per-URL ledger (CSV)','逐链接审计表（CSV）')}</a><a href="${repo}docs/routes.${lang()}.md">${tr('Offline casebook','离线案例手册')}</a></div>
-  <div class="tools"><label>${tr('Search','搜索')} <input id="search" type="search" value="${esc(query)}" placeholder="MixLoop / TALA / KV / F08"></label><label>${tr('Collection','集合')} <select id="scope">${options([['survey',tr('Survey · 376','综述 · 376')],['frontier',tr(`Post-survey frontier · ${frontierUpdates.length}`,`综述后前沿增量 · ${frontierUpdates.length}`)],['reading',tr('Reading selection · 130','精选 · 130')],['recent',tr('Recent releases · 43','近期增量 · 43')],['cards',tr(`Case notes · ${works.length}`,`案例 · ${works.length}`)],['seed',tr('Discovery seed · 333','种子索引 · 333')]],shelfScope)}</select></label>
-  ${familyScope?`<label>${tr('Family','主族')} <select id="shelf-family">${options([['',tr('All families','全部技术族')],...story.filter(s=>/^F\d\d$/.test(s.id)).map(s=>[s.id,`${s.id} · ${t(s.title)}`])],shelfFamily)}</select></label>`:''}</div>
+  <div class="tools"><label>${tr('Search','搜索')} <input id="search" type="search" value="${esc(query)}" placeholder="Marlin / 2DSD / KV / F08"></label><label>${tr('Collection','集合')} <select id="scope">${options([['survey',tr('Survey · 376','综述 · 376')],['frontier',tr(`Post-survey frontier · ${frontierUpdates.length}`,`综述后前沿增量 · ${frontierUpdates.length}`)],['reading',tr('Reading selection · 130','精选 · 130')],['recent',tr('Recent releases · 43','近期增量 · 43')],['cards',tr(`Case notes · ${works.length}`,`案例 · ${works.length}`)],['seed',tr('Discovery seed · 333','种子索引 · 333')]],shelfScope)}</select></label>
+  ${familyScope?`<label>${tr('Family','主族')} <select id="shelf-family">${options([['',tr('All families','全部技术族')],...story.filter(s=>/^F\d\d$/.test(s.id)).map(s=>[s.id,`${s.id} · ${t(s.title)}`])],shelfFamily)}</select></label>`:''}${shelfScope==='frontier'?`<label>${tr('Type','类型')} <select id="shelf-kind">${options([['',tr('All types','全部类型')],['paper',tr('Paper','论文')],['release',tr('Release','模型发布')],['repo',tr('Repo','开源代码')],['survey',tr('Survey','独立综述')]],shelfKind)}</select></label>`:''}</div>
   ${bookScope&&!reader?surveyStatus():shelfScope==='seed'&&archiveError?`<p role="alert">${tr('Could not load the discovery index','无法载入种子索引')}: ${esc(archiveError)} ${btn('retry',tr('Retry','重试'))}</p>`:shelfScope==='seed'&&loading?`<p>${tr('Loading discovery index…','正在载入种子索引…')}</p>`:''}<div id="results">${filterRows()}</div>`;
 }
 function render(){
@@ -439,7 +439,7 @@ function navigate(){
   }
   if(tab==='survey'){section=route.section;plate=0;}
   if(tab==='deepdives'){diveId=route.dive||'';}
-  if(tab==='library'){shelfFamily=route.family||'';shelfScope=route.scope||'survey';shelfPage=0;query='';}
+  if(tab==='library'){shelfFamily=route.family||'';shelfScope=route.scope||'survey';shelfKind='';shelfPage=0;query='';}
   render();
   if(previous&&(previous!==tab||(tab==='survey'&&section!==previousSection)||(tab==='models'&&model!==previousModel))){main.focus({preventScroll:true});window.scrollTo(0,0);}
 }
@@ -497,9 +497,10 @@ main.addEventListener('input',e=>{
 main.addEventListener('change',e=>{
   if(e.target.id==='survey-section')location.hash=`survey/${e.target.value}`;
   if(e.target.id==='survey-plate'){plate=Number(e.target.value);render();}
-  if(e.target.id==='shelf-family'||e.target.id==='scope'){
+  if(e.target.id==='shelf-family'||e.target.id==='scope'||e.target.id==='shelf-kind'){
     if(e.target.id==='shelf-family')shelfFamily=e.target.value;
-    else{shelfScope=e.target.value;if(['cards','seed'].includes(shelfScope))shelfFamily='';}
+    else if(e.target.id==='shelf-kind')shelfKind=e.target.value;
+    else{shelfScope=e.target.value;shelfKind='';if(['cards','seed'].includes(shelfScope))shelfFamily='';}
     shelfPage=0;
     history.replaceState(null,'',`#library/${shelfFamily||'all'}/${shelfScope}`);render();
   }

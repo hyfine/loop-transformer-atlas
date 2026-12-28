@@ -3,6 +3,18 @@
 All notable updates to **Loop Transformer Atlas** are documented here.
 The pinned November 26, 2026 illustrated survey archive (`survey/`, 376 papers, `F01–F13`) remains intact; subsequent papers, repos, deep dives, and engineering upgrades are tracked incrementally below.
 
+## [2026.12.28] — End-of-December 2026 Frontier Sync, Library Type Filter & Version-Sync CI
+
+### Added
+- **16 newly verified post-snapshot entries (`data/updates.mjs`, 42 → 58, through `2026-12-28`)**: `Looped Weight-Space Programming (LoopedWSP)`, `Good Readers Can Be Poor Writers (Looped-KV)`, `ACE Music v1 Flash`, `2DSD (Two-Dimensional Speculative Decoding)`, `Marlin (Recurrent KV Memory)`, `Polyphase Looped Language Models`, `Reversal Blocking`, `LoopSlice-CIM`, `Between-Loop vs Readout Rank-1 Updates`, `Looping Improves LLM Self-Assessment`, `Energy-Efficient Edge GPU Looped SSD`, `HelixLoop`, `Don’t Restart the Loop (Looped Diffusion LMs)`, `LoopTitan (Critical Looped MoE Control)`, `Concertina`, and `LoopDuet`.
+- **6 new curated `A–F` mechanism cases (`data/works.mjs`, 50 → 56)**: `LoopTitan`, `Marlin`, `2DSD`, `Good Readers, Poor Writers`, `ACE Music v1 Flash`, and `LoopedWSP`; regenerated `docs/routes.en.md` and `docs/routes.zh.md`.
+- **Verified code & project links**: added `mbzuai-oryx/LoopedWSP`, `ElementQi/looped-kv`, `SqueezeAILab/2DSD`, `smart-pigsy/reversal-blocking-cot`, `datamllab/LoopTitan`, `myboker/concertina`, and `acemusic.ai/acemusic-v1-flash/`.
+
+### Changed & Fixed
+- **Enriched four open research directions (`data/frontier.mjs`)** with late-December evidence on read/write KV decoupling, 2D token+depth speculative decoding, manifold-aligned virtual prefix KV memory (`Marlin`), and Muon non-revisit MoE controls (`LoopTitan`).
+- **Added type filter to `#library/all/frontier` (`assets/app.mjs`)**: users can now filter the 58-entry frontier feed jointly by `F01–F13` family and entry type (`Paper` / `Release` / `Repo` / `Survey`).
+- **Strengthened `scripts/check.mjs`**: enforces unique URLs across `data/updates.mjs` and strict version synchronization across `data/updates.mjs` (`frontierCutoff`), `package.json`, and `CITATION.cff`.
+
 ## [2026.12.22] — Late-December 2026 Frontier Sync & Portal/CI Refactor
 
 ### Added
